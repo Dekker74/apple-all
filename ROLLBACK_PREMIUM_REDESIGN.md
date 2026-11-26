@@ -4,9 +4,12 @@ Stato bloccato prima di qualunque modifica del brief **OFFCUT 2.0 — Premium B2
 
 - Commit: `a3de23564eb7c296f296d87af71d6cb72a186b63` (`Add team names and roles to About page`)
 - Branch di backup remota: `backup/pre-premium-redesign`
-- Tag locale: `backup/pre-dark-green` (precedente), `backup/pre-premium-redesign` (questo punto)
-- Deployment Vercel production corrente: `dpl_Hd6Ce3N3aX8m2jZxigWbMRgmVYEg` — https://apple-all.vercel.app
+- Tag locali: `backup/pre-dark-green` (precedente), `backup/pre-premium-redesign`, `offcut-original-pre-redesign` (questo punto)
+- Branch locali: `backup/offcut-original` sul backup, `feature/offcut-2.0` sullo sviluppo
+- Deployment Vercel production registrato: `dpl_Hd6Ce3N3aX8m2jZxigWbMRgmVYEg` — https://apple-all.vercel.app
+- Stato osservato il 26 novembre 2026: l'URL pubblico risponde `404 DEPLOYMENT_NOT_FOUND` (evidenza `qa/logs/production-availability.log`); il ripristino va verificato con Vercel MCP prima di ogni promozione.
 - Nessun deploy in produzione senza approvazione esplicita dell'utente.
+- Database, schema, RLS e storage: backup non verificato in questa sessione; occorre eseguirlo manualmente con `supabase db dump`/export storage e conservarlo fuori dal repository prima di qualsiasi migrazione.
 
 ## Ripristino del codice
 
