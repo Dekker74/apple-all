@@ -644,7 +644,7 @@ async function checkThemeAndLanguage(browser) {
     { timeout: 10000 },
   ).catch(() => {});
   const itText = await page.evaluate(() => document.body.innerText.slice(0, 400));
-  await page.click('.lang-buttons button[title="English"]');
+  await page.locator('.lang-buttons button').filter({ hasText: /^EN$/ }).click();
   await page.waitForFunction(
     () => document.documentElement.lang === "en" && document.body.innerText.includes("Who we are"),
     null,
@@ -652,7 +652,7 @@ async function checkThemeAndLanguage(browser) {
   ).catch(() => {});
   const en = await page.evaluate(() => ({
     lang: document.documentElement.lang,
-    pressed: document.querySelector('.lang-buttons button[title="English"]')?.getAttribute("aria-pressed"),
+    pressed: [...document.querySelectorAll('.lang-buttons button')].find((b) => b.textContent.trim() === "EN")?.getAttribute("aria-pressed"),
     text: document.body.innerText.slice(0, 400),
   }));
   const langOk = en.lang === "en" && en.pressed === "true" && en.text !== itText;
@@ -978,7 +978,7 @@ async function checkConstraints(browser) {
   await page.fill("#request-quantity", "1000");
   await page.fill("#request-budget", "1000");
   await clickContinue(page);
-  const composition = page.locator('input[aria-label*="Componente"], input[aria-label*="Component"]').first();
+  const composition = page.locator('input[aria-label*="Composizione"], input[aria-label*="composition"]').first();
   await composition.fill("OCC");
   await composition.press("Enter");
   const requestStep2 = await page.evaluate(() => ({
