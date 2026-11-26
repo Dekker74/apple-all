@@ -1,9 +1,9 @@
 # Offcut — Report QA premium redesign
 
-- Generato: 2026-11-26T09:45:30.747Z
+- Generato: 2026-11-26T09:56:01.409Z
 - Base URL: http://127.0.0.1:3100
 - Browser: Playwright Chromium (/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs)
-- Modalità: quick
+- Modalità: full
 - Dominio atteso: apple-all.vercel.app
 
 ## Sintesi
@@ -16,7 +16,7 @@
 | low | 0 |
 | info | 0 |
 
-Route validate: 22 combinazioni route × viewport.
+Route validate: 66 combinazioni route × viewport.
 
 ## Copertura
 
@@ -33,6 +33,39 @@ Route validate: 22 combinazioni route × viewport.
 | /app/dashboard | mobile-390 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | /app/marketplace | mobile-390 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | /app/orders | mobile-390 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| / | mobile-430 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /chi-siamo | mobile-430 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /impatto | mobile-430 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /preventivo | mobile-430 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /login | mobile-430 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /signup | mobile-430 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /privacy | mobile-430 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /terms | mobile-430 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/dashboard | mobile-430 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/marketplace | mobile-430 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/orders | mobile-430 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| / | tablet-768 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /chi-siamo | tablet-768 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /impatto | tablet-768 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /preventivo | tablet-768 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /login | tablet-768 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /signup | tablet-768 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /privacy | tablet-768 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /terms | tablet-768 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/dashboard | tablet-768 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/marketplace | tablet-768 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/orders | tablet-768 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| / | tablet-1024 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /chi-siamo | tablet-1024 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /impatto | tablet-1024 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /preventivo | tablet-1024 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /login | tablet-1024 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /signup | tablet-1024 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /privacy | tablet-1024 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /terms | tablet-1024 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/dashboard | tablet-1024 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/marketplace | tablet-1024 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/orders | tablet-1024 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | / | desktop-1440 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | /chi-siamo | desktop-1440 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | /impatto | desktop-1440 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -44,6 +77,17 @@ Route validate: 22 combinazioni route × viewport.
 | /app/dashboard | desktop-1440 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | /app/marketplace | desktop-1440 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | /app/orders | desktop-1440 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| / | wide-1920 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /chi-siamo | wide-1920 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /impatto | wide-1920 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /preventivo | wide-1920 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /login | wide-1920 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /signup | wide-1920 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /privacy | wide-1920 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /terms | wide-1920 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/dashboard | wide-1920 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/marketplace | wide-1920 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/orders | wide-1920 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 ## Verifiche mirate
 

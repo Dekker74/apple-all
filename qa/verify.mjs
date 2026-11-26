@@ -257,6 +257,20 @@ const PAGE_EVAL = ({ residueWords }) => {
         const cx = r.left + r.width / 2;
         const cy = r.top + r.height / 2;
         if (cx < 0 || cy < 0 || cx > innerWidth || cy > innerHeight) return { href: a.getAttribute("href"), skipped: true };
+        // Horizontal app bars intentionally clip off-screen links; they are
+        // reachable by scrolling, so only hit-test links inside the scroller.
+        let scroller = a.parentElement;
+        while (scroller && scroller !== document.body) {
+          const s = getComputedStyle(scroller);
+          if ((s.overflowX === "auto" || s.overflowX === "scroll") && scroller.scrollWidth > scroller.clientWidth + 1) break;
+          scroller = scroller.parentElement;
+        }
+        if (scroller && scroller !== document.body) {
+          const sr = rectOf(scroller);
+          if (cx < sr.left || cx > sr.right || cy < sr.top || cy > sr.bottom) {
+            return { href: a.getAttribute("href"), skipped: true };
+          }
+        }
         const hit = document.elementFromPoint(cx, cy);
         return {
           href: a.getAttribute("href"),
@@ -415,10 +429,22 @@ const PAGE_EVAL = ({ residueWords }) => {
 async function goto(page, path) {
   const response = await page.goto(`${BASE_URL}${path}`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await page.waitForLoadState("networkidle", { timeout: 2500 }).catch(() => {});
-  await page.evaluate(() => {
-    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
-      img.loading = "eager";
-    });
+  // Trigger native lazy loading without mutating DOM attributes (which would
+  // cause a React hydration mismatch), then restore the viewport to the top.
+  await page.evaluate(async () => {
+    for (const img of [...document.images].filter((image) => image.loading === "lazy")) {
+      img.scrollIntoView({ block: "center", inline: "nearest" });
+      if (!img.complete) {
+        await Promise.race([
+          new Promise((done) => {
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", done, { once: true });
+          }),
+          new Promise((done) => setTimeout(done, 350)),
+        ]);
+      }
+    }
+    window.scrollTo(0, 0);
   });
   await page.evaluate(() =>
     Promise.race([
@@ -712,6 +738,17 @@ async function checkAppNav(browser) {
       active: { text: active.innerText.trim(), left: Math.round(a.left), right: Math.round(a.right) },
     };
   });
+  const mobileHrefs = await mpage.$$eval(".offcut-app-links a[href]", (links) => links.map((a) => a.getAttribute("href")));
+  for (const href of mobileHrefs) {
+    const link = mpage.locator(`.offcut-app-links a[href="${href}"]`);
+    await link.scrollIntoViewIfNeeded();
+    const reachable = await link.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!hit && (hit === el || el.contains(hit) || hit.closest("a") === el);
+    });
+    if (!reachable) failures.push(`mobile ${href}: non cliccabile dopo scroll`);
+  }
   addCheck(
     "App bar link + pill attiva",
     failures.length || !mobileInfo.ok ? "FAIL" : "PASS",
