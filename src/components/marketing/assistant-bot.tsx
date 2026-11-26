@@ -12,7 +12,7 @@ const COPY = {
   it: {
     open: "Apri assistente",
     close: "Chiudi assistente",
-    title: "Assistente Offcut",
+    title: "Offcut AI",
     placeholder: "Scrivi una domanda…",
     send: "Invia",
     readAloud: "Leggi ad alta voce",
@@ -32,7 +32,7 @@ const COPY = {
   en: {
     open: "Open assistant",
     close: "Close assistant",
-    title: "Offcut assistant",
+    title: "Offcut AI",
     placeholder: "Ask a question…",
     send: "Send",
     readAloud: "Read aloud",

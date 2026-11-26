@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MessageSquare, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 interface Message {
@@ -10,17 +11,17 @@ interface Message {
 
 const COPY = {
   it: {
-    title: "Assistente Offcut",
-    status: "Assistente AI",
-    open: "Apri chat con l'assistente Offcut",
+    title: "Offcut AI",
+    status: "Offcut AI",
+    open: "Apri chat con Offcut AI",
     close: "Chiudi chat",
     you: "Tu",
-    greeting: "Ciao! Sono l'assistente Offcut. Posso spiegarti come funzionano abbinamenti, costi, ritiro e consegna e impatto. Per un prezzo preciso serve il preventivo.",
-    intro: "Ciao! Sono l'assistente di Offcut: ti aiuto a capire come funziona il marketplace per i materiali in eccedenza. Operiamo a Bologna e dintorni. Scegli una domanda qui sotto o scrivimi pure.",
+    greeting: "Ciao! Sono Offcut AI. Posso spiegarti come funzionano abbinamenti, costi, ritiro e consegna e impatto. Per un prezzo preciso serve il preventivo.",
+    intro: "Ciao! Sono Offcut AI: ti aiuto a capire come funziona il marketplace per i materiali in eccedenza. Operiamo a Bologna e dintorni. Scegli una domanda qui sotto o scrivimi pure.",
     typing: "Sto scrivendo…",
     placeholder: "Scrivi la tua domanda…",
     send: "Invia il messaggio",
-    askBot: "Chiedi all'assistente",
+    askBot: "Chiedi a Offcut AI",
     voiceInput: "Detta la domanda",
     readAloud: "Leggi l'ultima risposta",
     noVoice: "Il riconoscimento vocale non è disponibile in questo browser.",
@@ -28,7 +29,7 @@ const COPY = {
     errorUnavailable: "L'assistente non è disponibile in questo momento. Per domande commerciali scrivi a hello@circularlink.app o richiedi un preventivo.",
     errorInvalid: "Il messaggio non è valido. Prova a riscriverlo in modo più breve.",
     errorGeneric: "Non è stato possible ottenere una risposta. Riprova tra poco o scrivi a hello@circularlink.app.",
-    historyLabel: "Conversazione con l'assistente Offcut",
+    historyLabel: "Conversazione con Offcut AI",
     chips: [
       "Come funziona il matching?",
       "Quali sono i costi?",
@@ -38,17 +39,17 @@ const COPY = {
     ],
   },
   en: {
-    title: "Offcut assistant",
-    status: "AI assistant",
-    open: "Open chat with the Offcut assistant",
+    title: "Offcut AI",
+    status: "Offcut AI",
+    open: "Open chat with Offcut AI",
     close: "Close chat",
     you: "You",
-    greeting: "Hi! I'm the Offcut assistant. I can explain matching, costs, pick-up and delivery, and impact. For an exact price you need a quote.",
-    intro: "Hi! I'm the Offcut assistant: I can help you understand the marketplace for surplus material. We operate in Bologna and nearby towns. Pick a question below or write to me.",
+    greeting: "Hi! I'm Offcut AI. I can explain matching, costs, pick-up and delivery, and impact. For an exact price you need a quote.",
+    intro: "Hi! I'm Offcut AI: I can help you understand the marketplace for surplus material. We operate in Bologna and nearby towns. Pick a question below or write to me.",
     typing: "Typing…",
     placeholder: "Write your question…",
     send: "Send message",
-    askBot: "Ask the assistant",
+    askBot: "Ask Offcut AI",
     voiceInput: "Dictate your question",
     readAloud: "Read the last reply",
     noVoice: "Voice input is not available in this browser.",
@@ -56,7 +57,7 @@ const COPY = {
     errorUnavailable: "The assistant is unavailable right now. For commercial questions write to hello@circularlink.app or request a quote.",
     errorInvalid: "That message isn't valid. Try rewriting it more briefly.",
     errorGeneric: "We couldn't get a reply. Try again shortly or write to hello@circularlink.app.",
-    historyLabel: "Conversation with the Offcut assistant",
+    historyLabel: "Conversation with Offcut AI",
     chips: [
       "How does matching work?",
       "What are the costs?",
@@ -328,7 +329,7 @@ export function ChatWidget() {
           aria-controls="chat-panel"
           title={c.title}
         >
-          <span aria-hidden="true">{isOpen ? "✕" : "💬"}</span>
+          {isOpen ? <X className="size-6" aria-hidden="true" /> : <MessageSquare className="size-6" aria-hidden="true" />}
         </button>
       </div>
     </div>

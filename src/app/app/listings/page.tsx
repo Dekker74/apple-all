@@ -83,7 +83,7 @@ const COPY = {
       action: "Vendi materiale",
       reset: "Mostra tutti",
     },
-    tipTitle: "💡 Consiglio",
+    tipTitle: "Consiglio",
     tipDescription:
       "Descrivi bene il materiale e le persone giuste lo troveranno più facilmente.",
     explore: "Esplora marketplace",
@@ -134,7 +134,7 @@ const COPY = {
       action: "Sell material",
       reset: "Show all",
     },
-    tipTitle: "💡 Tip",
+    tipTitle: "Tip",
     tipDescription: "Describe the material clearly so the right buyers can find it.",
     explore: "Explore marketplace",
     toastShown: "Listing reactivated",

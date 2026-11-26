@@ -524,6 +524,9 @@ main.offcut-main-bare {
 }
 
 .offcut-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--apple-blue);
 }
 
@@ -1455,22 +1458,6 @@ main.offcut-main-no-header {
   font-size: 27px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), 0 0 0 6px rgb(110 231 168 / 0.16);
   transition: transform 280ms var(--apple-ease), background-color 220ms ease;
-  animation: apple-breathe 2.8s ease-in-out infinite;
-}
-
-#chat-toggle::before {
-  content: "";
-  position: absolute;
-  inset: -9px;
-  border-radius: 999px;
-  border: 2px solid rgb(110 231 168 / 0.35);
-  animation: chat-pulse-ring 2.2s ease-out infinite;
-  pointer-events: none;
-}
-
-@keyframes chat-pulse-ring {
-  0% { transform: scale(0.85); opacity: 0.7; }
-  100% { transform: scale(1.25); opacity: 0; }
 }
 
 #chat-toggle:hover {
@@ -1513,7 +1500,6 @@ main.offcut-main-no-header {
 .ai-status i,
 .ai-status > i {
   background: #30d158;
-  animation: apple-pulse 2s ease-in-out infinite;
 }
 
 .chat-chips button {
@@ -1569,25 +1555,6 @@ main.offcut-main-no-header {
   }
 }
 
-@keyframes apple-breathe {
-  0%, 100% {
-    box-shadow: 3px 5px 30px rgba(0, 0, 0, 0.22);
-  }
-  50% {
-    box-shadow: 3px 5px 38px color-mix(in srgb, var(--apple-blue) 40%, transparent);
-  }
-}
-
-@keyframes apple-pulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
-  }
-}
 
 .js .apple-reveal {
   opacity: 0;
