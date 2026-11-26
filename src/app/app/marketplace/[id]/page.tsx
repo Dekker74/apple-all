@@ -8,7 +8,6 @@ import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   CalendarDays,
   Check,
   CircleAlert,
@@ -55,8 +54,6 @@ const COPY = {
     evidenceCount: (ready: number, total: number) => `${ready}/${total} disponibili`,
     commission: (rate: number) => `Commissione ${Math.round(rate * 100)}%`,
     tax: (rate: number) => `IVA ${Math.round(rate * 100)}%`,
-    vatVerified: "Partita IVA verificata",
-    vatPending: "Partita IVA da verificare",
     category: "Categoria",
     memberSince: "Membro dal",
   },
@@ -64,8 +61,6 @@ const COPY = {
     evidenceCount: (ready: number, total: number) => `${ready}/${total} available`,
     commission: (rate: number) => `Commission ${Math.round(rate * 100)}%`,
     tax: (rate: number) => `VAT ${Math.round(rate * 100)}%`,
-    vatVerified: "Verified VAT number",
-    vatPending: "VAT number to verify",
     category: "Category",
     memberSince: "Member since",
   },
@@ -254,7 +249,6 @@ export default function ListingDetailPage() {
                     {supplier?.name.slice(0, 2).toUpperCase()}
                   </span>
                   {supplier?.name}
-                  {supplier?.verified ? <BadgeCheck className="size-3.5 text-moss" /> : null}
                 </span>
                 <span className="flex items-center gap-1">
                   <MapPin className="size-3.5" /> {t(`${location?.city} · ${distanceKm} km da ${primary?.city ?? t("la tua sede")}`)}
@@ -523,10 +517,9 @@ export default function ListingDetailPage() {
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-[11.5px] font-medium">{supplier?.name}</p>
-                  <p className="text-[11.5px] text-paper/50">
-                    {supplier?.verified ? c.vatVerified : c.vatPending}
-                    {supplier?.vatNumber ? ` · ${supplier.vatNumber}` : ""}
-                  </p>
+                  {supplier?.vatNumber ? (
+                    <p className="text-[11.5px] text-paper/50">{supplier.vatNumber}</p>
+                  ) : null}
                 </div>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2 border-t border-paper/15 pt-3 text-center">

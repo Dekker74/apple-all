@@ -8,7 +8,6 @@ import { useParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   Building2,
   CalendarClock,
   CalendarDays,
@@ -1021,7 +1020,6 @@ export default function OrderDetailPage() {
                       </p>
                       <p className="mt-0.5 flex items-center gap-1 truncate text-[11.5px] font-medium">
                         {party.org?.name ?? "—"}
-                        {party.org?.verified ? <BadgeCheck className="size-3 text-moss" /> : null}
                       </p>
                       <p className="mt-0.5 text-[11.5px] text-muted">
                         {party.org?.vatNumber ?? "—"}
