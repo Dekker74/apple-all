@@ -1,6 +1,6 @@
 # Offcut — Report QA premium redesign
 
-- Generato: 2026-11-26T09:56:01.409Z
+- Generato: 2026-11-26T10:04:30.752Z
 - Base URL: http://127.0.0.1:3100
 - Browser: Playwright Chromium (/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs)
 - Modalità: full
@@ -97,9 +97,9 @@ Route validate: 66 combinazioni route × viewport.
 | Dark/light + persistenza | PASS | iniziale=light, dopo toggle=dark, dopo reload=dark, bodyBg=rgb(0, 0, 0) |
 | Toggle EN/IT | PASS | lang=en, aria-pressed=true, testo cambiato=true |
 | App bar link + pill attiva | PASS | 3 route app; mobile active pill visibile=true; Panoramica |
-| Focus visibile da tastiera | PASS | 6 tab stop, 0 senza indicatore; skip-link=true |
+| Focus visibile da tastiera | PASS | 8 tab stop, 0 senza indicatore; skip-link=true |
 | prefers-reduced-motion | PASS | media query=true; elementi con animazione/transizione attiva=0 |
-| Chatbot mobile | PASS | apertura iniziale=true, chiusura=true, riapertura=true, overlap header=0px², nav=0px² |
+| Chatbot mobile | PASS | apertura iniziale=false, apertura manuale=true, chiusura=true, riapertura=true, overlap header=0px², nav=0px² |
 | Onboarding 2 passi / no scelta buyer-seller | PASS | campi steps iniziali=5, radio=0 |
 | Condizioni multi-select + upload foto | PASS | condizioni=3, file multipli=1, testi chiave=true/true |
 | Ricorrenza settimanale + data consegna | PASS | weekly=true, date=1, condizioni=3, etichetta=true |

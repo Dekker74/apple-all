@@ -94,7 +94,7 @@ export function ChatWidget() {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
 
-  // Load history and, on the very first visit from the homepage only, open with an intro.
+  // Load history and, on the first homepage visit only, seed an intro message.
   useEffect(() => {
     let initial: Message[] = [{ role: "bot", content: c.greeting }];
     try {
@@ -119,7 +119,6 @@ export function ChatWidget() {
     try {
       if (!localStorage.getItem(INTRO_KEY) && window.location.pathname === "/") {
         if (initial.length === 1) initial = [{ role: "bot", content: c.intro }];
-        setIsOpen(true);
         localStorage.setItem(INTRO_KEY, "1");
       }
     } catch {

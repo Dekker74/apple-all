@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-26T09:56:01.409Z",
+    "generatedAt": "2026-11-26T10:04:30.752Z",
     "baseUrl": "http://127.0.0.1:3100",
     "expectedHost": "apple-all.vercel.app",
     "node": "v22.23.5",
@@ -759,7 +759,7 @@
     {
       "name": "Focus visibile da tastiera",
       "status": "PASS",
-      "detail": "6 tab stop, 0 senza indicatore; skip-link=true"
+      "detail": "8 tab stop, 0 senza indicatore; skip-link=true"
     },
     {
       "name": "prefers-reduced-motion",
@@ -769,7 +769,7 @@
     {
       "name": "Chatbot mobile",
       "status": "PASS",
-      "detail": "apertura iniziale=true, chiusura=true, riapertura=true, overlap header=0px², nav=0px²"
+      "detail": "apertura iniziale=false, apertura manuale=true, chiusura=true, riapertura=true, overlap header=0px², nav=0px²"
     },
     {
       "name": "Onboarding 2 passi / no scelta buyer-seller",

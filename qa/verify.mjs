@@ -864,7 +864,7 @@ async function checkChatbotMobile(browser) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await goto(page, "/");
-  const initial = await page.evaluate(() => {
+  const readPanel = () => page.evaluate(() => {
     const panel = document.querySelector("#chat-panel");
     const header = document.querySelector("header#top");
     const nav = document.querySelector("#nav-links");
@@ -882,39 +882,47 @@ async function checkChatbotMobile(browser) {
       navOverlap: Math.round(inter(p, box(nav))),
     };
   });
-  let closeWorks = false;
+  const initial = await readPanel();
   if (initial.open) {
     await page.click("#chat-close").catch(() => {});
     await page.waitForTimeout(150);
-    closeWorks = await page.evaluate(() => !document.querySelector("#chat-panel")?.classList.contains("open"));
   }
   await page.click("#chat-toggle").catch(() => {});
   await page.waitForTimeout(150);
-  const reopenWorks = await page.evaluate(() => !!document.querySelector("#chat-panel")?.classList.contains("open"));
+  const opened = await readPanel();
+  await page.click("#chat-close").catch(() => {});
+  await page.waitForTimeout(150);
+  const closed = await readPanel();
+  await page.click("#chat-toggle").catch(() => {});
+  await page.waitForTimeout(150);
+  const reopened = await readPanel();
+  const openWorks = opened.open;
+  const closeWorks = !opened.open || !closed.open;
+  const reopenWorks = reopened.open;
   addCheck(
     "Chatbot mobile",
-    closeWorks && reopenWorks ? "PASS" : "FAIL",
-    `apertura iniziale=${initial.open}, chiusura=${closeWorks}, riapertura=${reopenWorks}, overlap header=${initial.headerOverlap}px², nav=${initial.navOverlap}px²`,
+    openWorks && closeWorks && reopenWorks ? "PASS" : "FAIL",
+    `apertura iniziale=${initial.open}, apertura manuale=${openWorks}, chiusura=${closeWorks}, riapertura=${reopenWorks}, overlap header=${opened.headerOverlap}px², nav=${opened.navOverlap}px²`,
   );
-  if (initial.headerOverlap > 0 || initial.navOverlap > 0) {
+  if (opened.headerOverlap > 0 || opened.navOverlap > 0) {
     addFinding({
       severity: "medium",
       category: "chatbot",
       route: "/",
       viewport: "mobile-390",
       message: "Pannello chatbot copre header/nav su smartphone.",
-      evidence: JSON.stringify(initial),
+      evidence: JSON.stringify(opened),
       dedupeKey: "chat-mobile-overlap",
     });
   }
-  if (!closeWorks || !reopenWorks) {
+  if (!openWorks || !closeWorks || !reopenWorks) {
     addFinding({
       severity: "medium",
       category: "chatbot",
       route: "/",
       viewport: "mobile-390",
       message: "Pulsanti chiudi/apri chat non funzionanti.",
-      evidence: `close=${closeWorks}, reopen=${reopenWorks}`,
+      evidence: `open=${openWorks}, close=${closeWorks}, reopen=${reopenWorks}`,
       dedupeKey: "chat-toggle",
     });
   }
