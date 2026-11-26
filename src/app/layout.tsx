@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   description:
     "Offcut helps businesses see industrial surplus as a resource. We connect companies with reusable or recoverable materials, then collect, process and deliver them.",
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Offcut – Scrap becomes raw material",
     description:
