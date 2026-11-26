@@ -23,10 +23,19 @@ const FIXTURES = JSON.parse(readFileSync(join(__dirname, "fixtures", "routes.jso
 
 function parseArgs(argv) {
   const out = {};
-  for (const arg of argv) {
+  const flags = new Set(["strict", "quick"]);
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
     if (!arg.startsWith("--")) continue;
-    const [key, ...rest] = arg.slice(2).split("=");
-    out[key] = rest.length ? rest.join("=") : true;
+    const eq = arg.indexOf("=");
+    if (eq >= 0) {
+      out[arg.slice(2, eq)] = arg.slice(eq + 1);
+      continue;
+    }
+    const key = arg.slice(2);
+    const next = argv[i + 1];
+    if (flags.has(key) || !next || next.startsWith("--")) out[key] = true;
+    else out[key] = argv[++i];
   }
   return out;
 }
@@ -35,7 +44,7 @@ const opts = parseArgs(process.argv.slice(2));
 const BASE_URL = String(opts.base || process.env.QA_BASE_URL || FIXTURES.baseUrl).replace(/\/$/, "");
 const OUT_DIR = resolve(ROOT, String(opts.out || "qa"));
 const SCREENSHOT_DIR = join(OUT_DIR, "screenshots");
-const EXPECTED_HOST = "apple-all.vercel.app";
+const EXPECTED_HOST = "apple-all-andrea-grecos-projects.vercel.app";
 const QUICK = Boolean(opts.quick);
 
 async function loadPlaywright() {
@@ -515,7 +524,12 @@ async function checkRoute(browser, route, viewport, residueWords) {
   page.on("response", (response) => {
     if (response.status() >= 400) httpErrors.push(`${response.status()} ${response.url()}`);
   });
-  page.on("requestfailed", (request) => failedRequests.push(`${request.failure()?.errorText || "failed"} ${request.url()}`));
+  page.on("requestfailed", (request) => {
+    const errorText = request.failure()?.errorText || "failed";
+    // Next.js prefetches/RSC streams are legitimately cancelled during navigation.
+    if (errorText === "net::ERR_ABORTED") return;
+    failedRequests.push(`${errorText} ${request.url()}`);
+  });
 
   let status = 0;
   try {

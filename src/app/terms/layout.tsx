@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://apple-all.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://apple-all-andrea-grecos-projects.vercel.app";
 
 export const metadata: Metadata = {
   title: "Terms of service",

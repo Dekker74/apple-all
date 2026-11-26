@@ -458,7 +458,7 @@ function event(label: string, actor: string, kind: OrderEvent["kind"], note?: st
 }
 
 function applySupabaseUser(state: DataState, user: { id: string; email?: string; user_metadata?: Record<string, unknown> }): Partial<DataState> {
-  const email = user.email?.toLowerCase() ?? `user-${user.id.slice(0, 6)}@circularlink.local`;
+  const email = user.email?.toLowerCase() ?? `user-${user.id.slice(0, 6)}@offcut.local`;
   let profiles = state.profiles;
   let profile = profiles.find((p) => p.id === user.id) ?? profiles.find((p) => p.email.toLowerCase() === email);
   if (!profile) {
@@ -1241,7 +1241,7 @@ export const useAppStore = create<AppStore>()(
       },
     }),
     {
-      name: "circularlink-state-v1",
+      name: "offcut-state-v1",
       version: 2,
       migrate: (persisted, version) => {
         const state = persisted as DataState;
@@ -1251,7 +1251,24 @@ export const useAppStore = create<AppStore>()(
           ...demoWorkspacePatch(state, isDemoUserId(state.session?.userId)),
         };
       },
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => ({
+        getItem: (name) => {
+          try {
+            return localStorage.getItem(name) ?? localStorage.getItem("circularlink-state-v1");
+          } catch {
+            return null;
+          }
+        },
+        setItem: (name, value) => {
+          try { localStorage.setItem(name, value); } catch {}
+        },
+        removeItem: (name) => {
+          try {
+            localStorage.removeItem(name);
+            localStorage.removeItem("circularlink-state-v1");
+          } catch {}
+        },
+      })),
       partialize: (state) => {
         // Functions are dropped by JSON serialization; data is persisted as-is.
         const { ...data } = state;

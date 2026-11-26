@@ -88,7 +88,7 @@ export function AssistantBot() {
 
   useEffect(() => {
     try {
-      if (window.sessionStorage.getItem("circularlink.bot") === "open") setOpen(true);
+      if (window.sessionStorage.getItem("offcut.bot") === "open" || window.sessionStorage.getItem("circularlink.bot") === "open") setOpen(true);
     } catch {
       /* ignore */
     }
@@ -96,7 +96,7 @@ export function AssistantBot() {
 
   useEffect(() => {
     try {
-      window.sessionStorage.setItem("circularlink.bot", open ? "open" : "closed");
+      window.sessionStorage.setItem("offcut.bot", open ? "open" : "closed");
     } catch {
       /* ignore */
     }

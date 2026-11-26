@@ -245,7 +245,7 @@ export default function DashboardPage() {
   });
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <PageHeader
         eyebrow={t(
           `Panoramica · ${dateText(new Date(), lang, { withYear: false })}`,
@@ -460,7 +460,7 @@ export default function DashboardPage() {
               "Prezzo medio degli annunci al kg, solo offerta attiva. I preventivi consegnati includono lavorazione, trasporto, commissione e IVA.",
             )}
             action={
-              <Link href="/app/marketplace" className="text-[11.5px] text-muted hover:text-forest">
+              <Link href="/app/marketplace" className="inline-flex min-h-6 items-center text-[11.5px] text-muted hover:text-forest">
                 {t("Esplora")}
               </Link>
             }
@@ -509,7 +509,7 @@ export default function DashboardPage() {
         title={t("Pipeline ordini")}
         note={t("Bozza → abbinato → preventivo → accettato → ritiro → completato.")}
         action={
-          <Link href="/app/orders" className="flex items-center gap-1 text-[12px] text-muted hover:text-forest">
+          <Link href="/app/orders" className="flex min-h-6 items-center gap-1 text-[12px] text-muted hover:text-forest">
             {t("Tutti gli ordini")} <ArrowUpRight className="size-3" />
           </Link>
         }
@@ -551,7 +551,7 @@ export default function DashboardPage() {
         <SectionPanel
           title={t("Ordini recenti")}
           action={
-            <Link href="/app/orders" className="text-[12px] text-muted hover:text-forest">
+            <Link href="/app/orders" className="inline-flex min-h-6 items-center text-[12px] text-muted hover:text-forest">
               {t("Vedi tutti")}
             </Link>
           }
@@ -575,12 +575,12 @@ export default function DashboardPage() {
                   return (
                     <TableRow key={order.id}>
                       <TableCell>
-                        <Link href={`/app/orders/${order.id}`} className="font-mono text-[11.5px] hover:underline">
+                        <Link href={`/app/orders/${order.id}`} className="inline-flex min-h-6 items-center font-mono text-[11.5px] hover:underline">
                           {order.reference}
                         </Link>
                       </TableCell>
                       <TableCell className="max-w-[220px]">
-                        <Link href={`/app/orders/${order.id}`} className="block truncate text-[12px]">
+                        <Link href={`/app/orders/${order.id}`} className="inline-flex min-h-6 max-w-full items-center truncate text-[12px]">
                           {t(listing?.title ?? "—")}
                         </Link>
                         <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.08em] text-muted">

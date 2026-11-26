@@ -84,14 +84,15 @@ export async function POST(request: Request) {
     referrer,
   });
 
-  const mailto = email.sent && email.confirmationSent
+  const team = teamAddress();
+  const mailto = email.sent && email.confirmationSent || !team
     ? undefined
     : buildQuoteMailto({
-        to: teamAddress(),
+        to: team,
         reference,
         payload: validated.value,
         lang: validated.value.locale === "en" ? "en" : "it",
-        siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://apple-all.vercel.app",
+        siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://apple-all-andrea-grecos-projects.vercel.app",
       });
 
   const persisted = await persistQuoteRequest({

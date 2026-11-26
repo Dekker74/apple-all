@@ -37,6 +37,8 @@ async function newContext({ width, height, lang = "it", theme = "light" }) {
   const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme });
   await context.addInitScript(({ lang, theme }) => {
     try {
+      localStorage.setItem("offcut.lang", lang);
+      localStorage.setItem("offcut-theme", theme);
       localStorage.setItem("circularlink.lang", lang);
       localStorage.setItem("circularlink-theme", theme);
     } catch {}
@@ -49,7 +51,7 @@ async function prepare(page, path, { auth = false, fullPage = false } = {}) {
   if (auth) {
     const demo = page.locator('button[aria-label*="buyer"], button[aria-label*="acquirente"]').first();
     await demo.waitFor({ state: "visible", timeout: 15000 });
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(400);
     await demo.click();
     await page.waitForURL(/\/app\/dashboard/, { waitUntil: "domcontentloaded", timeout: 20000 });
   }

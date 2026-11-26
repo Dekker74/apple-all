@@ -93,7 +93,7 @@ export function AuthShell({
           {" · "}
           <Link href="/privacy" className="hover:text-ink hover:underline">{t("footer.privacy")}</Link>
           {" · "}
-          <a href="mailto:hello@circularlink.app" className="hover:text-ink hover:underline">hello@circularlink.app</a>
+          <Link href="/preventivo" className="hover:text-ink hover:underline">{t("nav.cta")}</Link>
         </footer>
       </div>
     </div>

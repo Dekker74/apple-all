@@ -4,7 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 export type Lang = "it" | "en";
 
-const STORAGE_KEY = "circularlink.lang";
+const STORAGE_KEY = "offcut.lang";
+const LEGACY_STORAGE_KEY = "circularlink.lang";
 
 const it: Record<string, string> = {
   "nav.how": "Come funziona",
@@ -247,7 +248,7 @@ const it: Record<string, string> = {
   "quote.sending": "Invio in corso…",
   "quote.errorTitle": "Non siamo riusciti a inviare la richiesta",
   "quote.errorValidationTitle": "Controlla i campi",
-  "quote.errorGeneric": "Riprova tra qualche istante. Se il problema continua, scrivi a hello@circularlink.app.",
+  "quote.errorGeneric": "Riprova tra qualche istante. Se il problema continua, riprova dal modulo preventivo.",
   "quote.errorValidation": "Controlla i campi evidenziati qui sotto.",
   "quote.errorRate": "Hai inviato troppe richieste da questo indirizzo. Riprova tra qualche minuto.",
   "quote.errorNetwork": "Connessione assente o risposta non valida. Controlla la rete e riprova.",
@@ -257,9 +258,9 @@ const it: Record<string, string> = {
   "quote.next2": "Ti inviamo un preventivo con un solo prezzo consegnato.",
   "quote.next3": "Se ti convince, organizziamo ritiro, lavorazione e trasporto.",
   "quote.successEmail": "Ti abbiamo inviato una copia della richiesta via email.",
-  "quote.successNoEmail": "La conferma automatica non è partita. La richiesta è registrata: se non ricevi risposta entro 48 ore lavorative, scrivi a hello@circularlink.app citando il riferimento.",
-  "quote.successNoStorage": "L'archiviazione automatica non è disponibile. Conserva il riferimento e scrivi a hello@circularlink.app.",
-  "quote.manual": "Scrivi direttamente a hello@circularlink.app",
+  "quote.successNoEmail": "La conferma automatica non è partita. La richiesta è registrata: conserva il riferimento qui sopra e, se non ricevi risposta entro 48 ore lavorative, riprova dal modulo preventivo.",
+  "quote.successNoStorage": "L'archiviazione automatica non è disponibile. Conserva il riferimento qui sopra e riprova dal modulo preventivo.",
+  "quote.manual": "Richiedi un preventivo",
   "quote.panelTitle": "Cosa ottieni",
   "quote.panel1": "Risposta entro 48 ore lavorative.",
   "quote.panel2": "Un prezzo consegnato: materiale, lavorazione e trasporto.",
@@ -547,7 +548,7 @@ const en: Record<string, string> = {
   "quote.sending": "Sending…",
   "quote.errorTitle": "We couldn't send your request",
   "quote.errorValidationTitle": "Check the fields",
-  "quote.errorGeneric": "Try again in a moment. If the problem persists, write to hello@circularlink.app.",
+  "quote.errorGeneric": "Try again in a moment. If the problem persists, try the quote form again.",
   "quote.errorValidation": "Check the highlighted fields below.",
   "quote.errorRate": "Too many requests from this address. Try again in a few minutes.",
   "quote.errorNetwork": "No connection or invalid response. Check your network and try again.",
@@ -557,9 +558,9 @@ const en: Record<string, string> = {
   "quote.next2": "We send a quote with one delivered price.",
   "quote.next3": "If it works for you, we arrange pickup, processing and transport.",
   "quote.successEmail": "We emailed you a copy of the request.",
-  "quote.successNoEmail": "The automatic confirmation did not go out. Your request is recorded: if you don't hear from us within 48 working hours, write to hello@circularlink.app quoting the reference.",
-  "quote.successNoStorage": "Automatic storage is unavailable. Keep the reference and write to hello@circularlink.app.",
-  "quote.manual": "Write directly to hello@circularlink.app",
+  "quote.successNoEmail": "The automatic confirmation did not go out. Your request is recorded: keep the reference above and, if you don't hear from us within 48 working hours, try the quote form again.",
+  "quote.successNoStorage": "Automatic storage is unavailable. Keep the reference above and try the quote form again.",
+  "quote.manual": "Request a quote",
   "quote.panelTitle": "What you get",
   "quote.panel1": "A reply within 48 working hours.",
   "quote.panel2": "One delivered price: material, processing and transport.",
@@ -1798,8 +1799,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "it" || stored === "en") setLangState(stored);
+    const stored = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (stored === "it" || stored === "en") {
+      setLangState(stored);
+      window.localStorage.setItem(STORAGE_KEY, stored);
+    }
   }, []);
 
   useEffect(() => {

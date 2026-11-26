@@ -282,7 +282,7 @@ const it = {
           { label: "Come funziona", href: "/#come-funziona" },
           { label: "Chi siamo", href: "/chi-siamo" },
           { label: "Impatto", href: "/impatto" },
-          { label: "Contatti", href: "mailto:hello@circularlink.app" },
+          { label: "Contatti", href: "/preventivo" },
         ],
       },
       {
@@ -294,7 +294,7 @@ const it = {
         ],
       },
     ],
-    domain: "apple-all.vercel.app",
+    domain: "Offcut · Emilia-Romagna",
     rights: "© 2026 Offcut. Tutti i diritti riservati.",
   },
 };
@@ -581,7 +581,7 @@ const en: typeof it = {
           { label: "How it works", href: "/#come-funziona" },
           { label: "Who we are", href: "/chi-siamo" },
           { label: "Impact", href: "/impatto" },
-          { label: "Contact", href: "mailto:hello@circularlink.app" },
+          { label: "Contact", href: "/preventivo" },
         ],
       },
       {
@@ -593,7 +593,7 @@ const en: typeof it = {
         ],
       },
     ],
-    domain: "apple-all.vercel.app",
+    domain: "Offcut · Emilia-Romagna",
     rights: "© 2026 Offcut. All rights reserved.",
   },
 };

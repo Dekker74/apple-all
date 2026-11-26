@@ -26,9 +26,9 @@ const COPY = {
     readAloud: "Leggi l'ultima risposta",
     noVoice: "Il riconoscimento vocale non è disponibile in questo browser.",
     noSpeech: "La sintesi vocale non è disponibile in questo browser.",
-    errorUnavailable: "L'assistente non è disponibile in questo momento. Per domande commerciali scrivi a hello@circularlink.app o richiedi un preventivo.",
+    errorUnavailable: "L'assistente non è disponibile in questo momento. Per domande commerciali usa il modulo preventivo.",
     errorInvalid: "Il messaggio non è valido. Prova a riscriverlo in modo più breve.",
-    errorGeneric: "Non è stato possible ottenere una risposta. Riprova tra poco o scrivi a hello@circularlink.app.",
+    errorGeneric: "Non è stato possibile ottenere una risposta. Riprova tra poco o usa il modulo preventivo.",
     historyLabel: "Conversazione con Offcut AI",
     chips: [
       "Come funziona il matching?",
@@ -54,9 +54,9 @@ const COPY = {
     readAloud: "Read the last reply",
     noVoice: "Voice input is not available in this browser.",
     noSpeech: "Speech output is not available in this browser.",
-    errorUnavailable: "The assistant is unavailable right now. For commercial questions write to hello@circularlink.app or request a quote.",
+    errorUnavailable: "The assistant is unavailable right now. For commercial questions, use the quote form.",
     errorInvalid: "That message isn't valid. Try rewriting it more briefly.",
-    errorGeneric: "We couldn't get a reply. Try again shortly or write to hello@circularlink.app.",
+    errorGeneric: "We couldn't get a reply. Try again shortly or use the quote form.",
     historyLabel: "Conversation with Offcut AI",
     chips: [
       "How does matching work?",
@@ -68,14 +68,25 @@ const COPY = {
   },
 } as const;
 
-const HISTORY_KEY = "circularlink-chat-history";
-const INTRO_KEY = "circularlink-chat-intro-shown";
+function isIntroText(content: string): boolean {
+  return Object.values(COPY).some((copy) => copy.intro === content);
+}
+
+function isSeedMessage(message: Message): boolean {
+  if (message.role !== "bot") return false;
+  return Object.values(COPY).some((copy) => copy.greeting === message.content || copy.intro === message.content);
+}
+
+const HISTORY_KEY = "offcut-chat-history";
+const INTRO_KEY = "offcut-chat-intro-shown";
+const LEGACY_HISTORY_KEY = "circularlink-chat-history";
+const LEGACY_INTRO_KEY = "circularlink-chat-intro-shown";
 
 export function ChatWidget() {
   const { lang } = useI18n();
   const c = COPY[lang];
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([{ role: "bot", content: COPY.it.greeting }]);
+  const [messages, setMessages] = useState<Message[]>([{ role: "bot", content: COPY[lang].greeting }]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -99,7 +110,7 @@ export function ChatWidget() {
   useEffect(() => {
     let initial: Message[] = [{ role: "bot", content: c.greeting }];
     try {
-      const stored = localStorage.getItem(HISTORY_KEY);
+      const stored = localStorage.getItem(HISTORY_KEY) ?? localStorage.getItem(LEGACY_HISTORY_KEY);
       if (stored) {
         const parsed: unknown = JSON.parse(stored);
         if (Array.isArray(parsed)) {
@@ -110,7 +121,14 @@ export function ChatWidget() {
               typeof (m as Message).content === "string" &&
               ["user", "bot"].includes((m as Message).role),
           );
-          if (valid.length > 0) initial = valid.slice(-20);
+          if (valid.length > 0) {
+            initial = valid.every((m) => isSeedMessage(m))
+              ? valid.map((m) => ({
+                  role: "bot" as const,
+                  content: isIntroText(m.content) ? c.intro : c.greeting,
+                }))
+              : valid.slice(-20);
+          }
         }
       }
     } catch {
@@ -118,7 +136,8 @@ export function ChatWidget() {
     }
 
     try {
-      if (!localStorage.getItem(INTRO_KEY) && window.location.pathname === "/") {
+      const introShown = localStorage.getItem(INTRO_KEY) ?? localStorage.getItem(LEGACY_INTRO_KEY);
+      if (!introShown && window.location.pathname === "/") {
         if (initial.length === 1) initial = [{ role: "bot", content: c.intro }];
         localStorage.setItem(INTRO_KEY, "1");
       }
@@ -128,6 +147,18 @@ export function ChatWidget() {
     setMessages(initial);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // If the visitor has not started a real conversation yet, the seeded
+  // greeting/intro follows the selected interface language.
+  useEffect(() => {
+    setMessages((prev) => {
+      if (!prev.length || !prev.every((m) => isSeedMessage(m))) return prev;
+      const nextContent = prev.some((m) => isIntroText(m.content)) ? c.intro : c.greeting;
+      return prev.length === 1 && prev[0].content === nextContent
+        ? prev
+        : [{ role: "bot", content: nextContent }];
+    });
+  }, [c.greeting, c.intro]);
 
   useEffect(() => {
     try {
@@ -168,7 +199,7 @@ export function ChatWidget() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: value, history }),
+        body: JSON.stringify({ message: value, history, locale: lang }),
       });
       const data = (await response.json().catch(() => null)) as { response?: string; error?: string } | null;
       if (!response.ok || !data || typeof data.response !== "string" || !data.response.trim()) {

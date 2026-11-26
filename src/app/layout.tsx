@@ -8,7 +8,7 @@ import { Providers } from "@/components/providers";
 import { StructuredData } from "@/components/structured-data";
 import { ChatWidget } from "@/components/chat-widget";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://apple-all.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://apple-all-andrea-grecos-projects.vercel.app";
 
 export const metadata: Metadata = {
   title: {
@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{document.documentElement.classList.add('js');var t=localStorage.getItem('circularlink-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.style.colorScheme=d?'dark':'light';if(d)document.documentElement.classList.add('dark');var l=localStorage.getItem('circularlink.lang');if(l==='it'||l==='en')document.documentElement.lang=l;}catch(e){}})();`,
+            __html: `(function(){try{document.documentElement.classList.add('js');var t=localStorage.getItem('offcut-theme')||localStorage.getItem('circularlink-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.style.colorScheme=d?'dark':'light';if(d)document.documentElement.classList.add('dark');var l=localStorage.getItem('offcut.lang')||localStorage.getItem('circularlink.lang');if(l==='it'||l==='en')document.documentElement.lang=l;}catch(e){}})();`,
           }}
         />
       </head>

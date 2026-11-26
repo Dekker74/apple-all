@@ -28,12 +28,12 @@ function fromAddress(): string {
   return process.env.QUOTE_FROM_EMAIL?.trim() || "Offcut <onboarding@resend.dev>";
 }
 
-export function teamAddress(): string {
-  return process.env.QUOTE_NOTIFICATION_EMAIL?.trim() || "hello@circularlink.app";
+export function teamAddress(): string | undefined {
+  return process.env.QUOTE_NOTIFICATION_EMAIL?.trim() || undefined;
 }
 
 function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://apple-all.vercel.app").replace(/\/$/, "");
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://apple-all-andrea-grecos-projects.vercel.app").replace(/\/$/, "");
 }
 
 const LABELS = {
@@ -169,13 +169,14 @@ async function sendOne(params: {
  */
 export async function sendQuoteEmails(input: QuoteEmailInput): Promise<EmailResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
+  const team = teamAddress();
+  if (!apiKey || !team) {
     return { sent: false, reason: "not_configured" };
   }
 
   const notification = await sendOne({
     apiKey,
-    to: teamAddress(),
+    to: team,
     subject: `[Offcut] ${input.reference} · ${input.payload.material} · ${input.payload.quantityKg.toLocaleString("it-IT")} kg`,
     html: teamHtml(input),
     replyTo: input.payload.email,
@@ -194,7 +195,7 @@ export async function sendQuoteEmails(input: QuoteEmailInput): Promise<EmailResu
         ? `Offcut · request ${input.reference} received`
         : `Offcut · richiesta ${input.reference} ricevuta`,
     html: confirmationHtml(input, lang),
-    replyTo: teamAddress(),
+    replyTo: team,
   });
 
   return {

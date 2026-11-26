@@ -25,7 +25,7 @@ export function SectionPanel({
 }) {
   return (
     <section className={cn("min-w-0 rounded-2xl border border-line bg-white", className)} aria-labelledby={id}>
-      <div className="flex flex-col gap-2 border-b border-line/80 px-5 py-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-2 border-b border-line/80 px-5 py-3.5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <h2 id={id} className="text-[13px] font-medium leading-[1.5] text-ink">
             {title}
@@ -54,7 +54,7 @@ export function QuickActionTile({
   return (
     <Link
       href={href}
-      className="group flex min-h-[76px] items-center gap-3 rounded-xl border border-line bg-white px-3.5 py-3 transition-colors hover:border-sage/70 hover:bg-paper/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss"
+      className="group flex min-h-[68px] items-center gap-3 rounded-xl border border-line bg-white px-3.5 py-2.5 transition-colors hover:border-sage/70 hover:bg-paper/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss"
     >
       <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-mist text-forest">
         <Icon className="size-4" strokeWidth={1.8} />
@@ -80,7 +80,7 @@ export function PipelineRail({
     <div className={cn("overflow-x-auto", className)}>
       <div className="grid min-w-[720px] grid-cols-6 divide-x divide-line/70">
         {items.map((item, index) => (
-          <div key={item.label} className="bg-white px-4 py-3.5">
+          <div key={item.label} className="bg-white px-4 py-3">
             <div className="flex items-center justify-between gap-2">
               <span className="truncate font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
                 <span className="sr-only">{index + 1}. </span>

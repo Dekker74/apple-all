@@ -49,7 +49,7 @@ const COPY = {
     sending: "Invio in corso…",
     errorTitle: "Non siamo riusciti a inviare la richiesta",
     errorValidationTitle: "Controlla i campi",
-    errorGeneric: "Riprova tra qualche istante. Se il problema continua, scrivi a hello@circularlink.app.",
+    errorGeneric: "Riprova tra qualche istante. Se il problema continua, riprova dal modulo preventivo.",
     errorValidation: "Controlla i campi evidenziati qui sotto.",
     errorRate: "Hai inviato troppe richieste da questo indirizzo. Riprova tra qualche minuto.",
     errorNetwork: "Connessione assente o risposta non valida. Controlla la rete e riprova.",
@@ -82,9 +82,9 @@ const COPY = {
     privacy: "Privacy",
     zoneHint: "Per il lancio operiamo solo a Bologna e nei comuni limitrofi.",
     notQuote: "Questa è una richiesta: il prezzo sarà confermato dopo la verifica del materiale, non è un preventivo emesso.",
-    warningNotConfigured: "La conferma automatica via email non è disponibile in questo momento. La richiesta è comunque salvata: se non ricevi risposta entro 48 ore lavorative, scrivi a hello@circularlink.app citando il riferimento qui sopra.",
-    warningDeliveryFailed: "La conferma automatica non è stata consegnata. La richiesta è salvata: scrivi a hello@circularlink.app citando il riferimento qui sopra.",
-    warningNoStorage: "L'archiviazione automatica non è disponibile: conserva il riferimento qui sopra e scrivi a hello@circularlink.app.",
+    warningNotConfigured: "La conferma automatica via email non è disponibile in questo momento. La richiesta è comunque salvata: conserva il riferimento qui sopra e, se non ricevi risposta entro 48 ore lavorative, riprova dal modulo preventivo.",
+    warningDeliveryFailed: "La conferma automatica non è stata consegnata. La richiesta è salvata: conserva il riferimento qui sopra e riprova dal modulo preventivo.",
+    warningNoStorage: "L'archiviazione automatica non è disponibile: conserva il riferimento qui sopra e riprova dal modulo preventivo.",
     mailtoTitle: "Vuoi inviarla tu?",
     mailtoIntro: "Se preferisci, apri la tua app email con il riepilogo già compilato e invialo al team Offcut.",
     mailtoButton: "Apri l'email con il riepilogo",
@@ -109,7 +109,7 @@ const COPY = {
     sending: "Sending…",
     errorTitle: "We couldn't send your request",
     errorValidationTitle: "Check the fields",
-    errorGeneric: "Try again in a moment. If the problem persists, write to hello@circularlink.app.",
+    errorGeneric: "Try again in a moment. If the problem persists, try the quote form again.",
     errorValidation: "Check the highlighted fields below.",
     errorRate: "Too many requests from this address. Try again in a few minutes.",
     errorNetwork: "No connection or invalid response. Check your network and try again.",
@@ -142,9 +142,9 @@ const COPY = {
     privacy: "Privacy",
     zoneHint: "At launch we operate only in Bologna and nearby towns.",
     notQuote: "This is a request, not an issued price: the final cost is confirmed after the material has been checked.",
-    warningNotConfigured: "Automatic email confirmation is currently unavailable. Your request has still been saved: if you don't hear back within 48 working hours, write to hello@circularlink.app quoting the reference above.",
-    warningDeliveryFailed: "The automatic confirmation could not be delivered. Your request is saved: write to hello@circularlink.app quoting the reference above.",
-    warningNoStorage: "Automatic storage is unavailable: keep the reference above and write to hello@circularlink.app.",
+    warningNotConfigured: "Automatic email confirmation is currently unavailable. Your request has still been saved: keep the reference above and, if you don't hear back within 48 working hours, try the quote form again.",
+    warningDeliveryFailed: "The automatic confirmation could not be delivered. Your request is saved: keep the reference above and try the quote form again.",
+    warningNoStorage: "Automatic storage is unavailable: keep the reference above and try the quote form again.",
     mailtoTitle: "Want to send it yourself?",
     mailtoIntro: "If you prefer, open your email app with the summary already filled in and send it to the Offcut team.",
     mailtoButton: "Open email with summary",
@@ -335,13 +335,6 @@ function QuoteForm() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button asChild>
                 <Link href="/">{c.back}</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <a href={`mailto:hello@circularlink.app?subject=${encodeURIComponent(
-                  `${lang === "en" ? "Quote request" : "Richiesta preventivo"}${result.reference ? ` ${result.reference}` : ""}`,
-                )}`}>
-                  {c.manual}
-                </a>
               </Button>
             </div>
           </div>
@@ -572,12 +565,6 @@ function QuoteForm() {
             ))}
           </ul>
           <p className="mt-5 border-t border-line pt-4 text-[13px] leading-relaxed text-muted">{c.panelNote}</p>
-          <a
-            href="mailto:hello@circularlink.app"
-            className="mt-4 inline-flex min-h-[44px] items-center text-[14px] font-medium text-forest underline underline-offset-4 hover:text-ink"
-          >
-            hello@circularlink.app
-          </a>
         </aside>
       </div>
     </OffcutShell>

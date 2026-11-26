@@ -4,8 +4,8 @@ import { NextRequest, NextResponse } from "next/server";
 const SYSTEM_INSTRUCTION = `Sei Offcut AI, l'assistente di Offcut, una piattaforma che mette in contatto aziende per il recupero di materiali industriali in eccedenza (carta e cartone, legno, plastica).
 
 ## Regole
-- Rispondi nella lingua dell'utente (italiano o inglese), in modo breve e professionale.
-- Usa solo le informazioni verificabili qui sotto. Se non sai una cifra o un dettaglio, dichiara che non è disponibile e invita a richiedere un preventivo o a scrivere a hello@circularlink.app.
+- Rispondi in modo breve e professionale, nella lingua indicata dall'interfaccia.
+- Usa solo le informazioni verificabili qui sotto. Se non sai una cifra o un dettaglio, dichiara che non è disponibile e invita a richiedere un preventivo dal modulo dedicato.
 - Non inventare prezzi, costi di trasporto, fattori emissivi, tempi di consegna o promesse non documentate. Non presentare una stima come un prezzo emesso.
 - Un account Offcut consente sia di vendere materiale sia di acquistare: non si sceglie un ruolo.
 
@@ -96,7 +96,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "invalid_message" }, { status: 400 });
   }
 
-  const payload = body && typeof body === "object" ? (body as { message?: unknown; history?: unknown }) : {};
+  const payload = body && typeof body === "object"
+    ? (body as { message?: unknown; history?: unknown; locale?: unknown })
+    : {};
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
   if (!message || message.length > 2000) {
     return NextResponse.json({ error: "invalid_message" }, { status: 400 });
@@ -108,6 +110,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "chat_unavailable" }, { status: 503 });
   }
 
+  const locale = payload.locale === "en" ? "en" : "it";
+  const systemInstruction = `${SYSTEM_INSTRUCTION}\n\n## Lingua dell'interfaccia\nRispondi sempre in ${locale === "it" ? "italiano" : "inglese"}, indipendentemente dalla lingua in cui l'utente scrive. Non alternare le lingue.`;
   const genAI = new GoogleGenerativeAI(apiKey);
   const history = normaliseHistory(payload.history);
   // Gemini retires/overloads models over time: try a few current ones in order.
@@ -120,7 +124,7 @@ export async function POST(req: NextRequest) {
 
   for (const modelName of models) {
     try {
-      const model = genAI.getGenerativeModel({ model: modelName, systemInstruction: SYSTEM_INSTRUCTION });
+      const model = genAI.getGenerativeModel({ model: modelName, systemInstruction });
       const chat = model.startChat({ history });
       const result = await chat.sendMessage(message);
       const text = result.response.text();
