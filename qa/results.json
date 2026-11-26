@@ -1,10 +1,10 @@
 {
   "meta": {
-    "generatedAt": "2026-11-26T08:18:28.984Z",
+    "generatedAt": "2026-11-26T09:45:30.747Z",
     "baseUrl": "http://127.0.0.1:3100",
     "expectedHost": "apple-all.vercel.app",
     "node": "v22.23.5",
-    "mode": "full",
+    "mode": "quick",
     "playwright": "/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs"
   },
   "coverage": [
@@ -17,7 +17,7 @@
       "consoleErrors": 0,
       "httpErrors": 0,
       "brokenImages": 0,
-      "residue": 1
+      "residue": 0
     },
     {
       "route": "/chi-siamo",
@@ -34,7 +34,7 @@
       "route": "/impatto",
       "viewport": "mobile-390",
       "status": 200,
-      "h1": 0,
+      "h1": 1,
       "overflowPx": 0,
       "consoleErrors": 0,
       "httpErrors": 0,
@@ -50,7 +50,7 @@
       "consoleErrors": 0,
       "httpErrors": 0,
       "brokenImages": 0,
-      "residue": 1
+      "residue": 0
     },
     {
       "route": "/login",
@@ -83,7 +83,7 @@
       "consoleErrors": 0,
       "httpErrors": 0,
       "brokenImages": 0,
-      "residue": 1
+      "residue": 0
     },
     {
       "route": "/terms",
@@ -100,7 +100,7 @@
       "route": "/app/dashboard",
       "viewport": "mobile-390",
       "status": 200,
-      "h1": 0,
+      "h1": 1,
       "overflowPx": 0,
       "consoleErrors": 0,
       "httpErrors": 0,
@@ -111,7 +111,7 @@
       "route": "/app/marketplace",
       "viewport": "mobile-390",
       "status": 200,
-      "h1": 2,
+      "h1": 1,
       "overflowPx": 0,
       "consoleErrors": 0,
       "httpErrors": 0,
@@ -122,370 +122,7 @@
       "route": "/app/orders",
       "viewport": "mobile-390",
       "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/",
-      "viewport": "mobile-430",
-      "status": 200,
       "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/chi-siamo",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/impatto",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 0,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/preventivo",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/login",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/signup",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/privacy",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/terms",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/dashboard",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/marketplace",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/orders",
-      "viewport": "mobile-430",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/chi-siamo",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/impatto",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 0,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/preventivo",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/login",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/signup",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/privacy",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/terms",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/dashboard",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/marketplace",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/orders",
-      "viewport": "tablet-768",
-      "status": 200,
-      "h1": 0,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/chi-siamo",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/impatto",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 0,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/preventivo",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/login",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/signup",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/privacy",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/terms",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/dashboard",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/marketplace",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 0,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/orders",
-      "viewport": "tablet-1024",
-      "status": 200,
-      "h1": 2,
       "overflowPx": 0,
       "consoleErrors": 0,
       "httpErrors": 0,
@@ -501,7 +138,7 @@
       "consoleErrors": 0,
       "httpErrors": 0,
       "brokenImages": 0,
-      "residue": 1
+      "residue": 0
     },
     {
       "route": "/chi-siamo",
@@ -518,7 +155,7 @@
       "route": "/impatto",
       "viewport": "desktop-1440",
       "status": 200,
-      "h1": 0,
+      "h1": 1,
       "overflowPx": 0,
       "consoleErrors": 0,
       "httpErrors": 0,
@@ -534,7 +171,7 @@
       "consoleErrors": 0,
       "httpErrors": 0,
       "brokenImages": 0,
-      "residue": 1
+      "residue": 0
     },
     {
       "route": "/login",
@@ -567,7 +204,7 @@
       "consoleErrors": 0,
       "httpErrors": 0,
       "brokenImages": 0,
-      "residue": 1
+      "residue": 0
     },
     {
       "route": "/terms",
@@ -584,7 +221,7 @@
       "route": "/app/dashboard",
       "viewport": "desktop-1440",
       "status": 200,
-      "h1": 2,
+      "h1": 1,
       "overflowPx": 0,
       "consoleErrors": 0,
       "httpErrors": 0,
@@ -595,7 +232,7 @@
       "route": "/app/marketplace",
       "viewport": "desktop-1440",
       "status": 200,
-      "h1": 0,
+      "h1": 1,
       "overflowPx": 0,
       "consoleErrors": 0,
       "httpErrors": 0,
@@ -606,128 +243,7 @@
       "route": "/app/orders",
       "viewport": "desktop-1440",
       "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/",
-      "viewport": "wide-1920",
-      "status": 200,
       "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/chi-siamo",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/impatto",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 0,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/preventivo",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/login",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/signup",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/privacy",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 1
-    },
-    {
-      "route": "/terms",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 1,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/dashboard",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/marketplace",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 2,
-      "overflowPx": 0,
-      "consoleErrors": 0,
-      "httpErrors": 0,
-      "brokenImages": 0,
-      "residue": 0
-    },
-    {
-      "route": "/app/orders",
-      "viewport": "wide-1920",
-      "status": 200,
-      "h1": 2,
       "overflowPx": 0,
       "consoleErrors": 0,
       "httpErrors": 0,
@@ -739,27 +255,27 @@
     {
       "name": "Link interni",
       "status": "PASS",
-      "detail": "12 URL interni unici verificati; 0 rotti."
+      "detail": "16 URL interni unici verificati; 0 rotti."
     },
     {
       "name": "Dark/light + persistenza",
-      "status": "FAIL",
-      "detail": "iniziale=light, dopo toggle=dark, dopo reload=null, bodyBg=rgb(0, 0, 0)"
+      "status": "PASS",
+      "detail": "iniziale=light, dopo toggle=dark, dopo reload=dark, bodyBg=rgb(0, 0, 0)"
     },
     {
       "name": "Toggle EN/IT",
-      "status": "FAIL",
-      "detail": "lang=it, aria-pressed=true, testo cambiato=false"
+      "status": "PASS",
+      "detail": "lang=en, aria-pressed=true, testo cambiato=true"
     },
     {
       "name": "App bar link + pill attiva",
-      "status": "FAIL",
-      "detail": "3 route app; mobile active pill visibile=false; -"
+      "status": "PASS",
+      "detail": "3 route app; mobile active pill visibile=true; Panoramica"
     },
     {
       "name": "Focus visibile da tastiera",
-      "status": "FAIL",
-      "detail": "7 tab stop, 1 senza indicatore; skip-link=true"
+      "status": "PASS",
+      "detail": "6 tab stop, 0 senza indicatore; skip-link=true"
     },
     {
       "name": "prefers-reduced-motion",
@@ -778,28 +294,28 @@
     },
     {
       "name": "Condizioni multi-select + upload foto",
-      "status": "FAIL",
-      "detail": "checkbox=0, file multipli=0, testi chiave=false/false"
+      "status": "PASS",
+      "detail": "condizioni=3, file multipli=1, testi chiave=true/true"
     },
     {
       "name": "Ricorrenza settimanale + data consegna",
-      "status": "FAIL",
-      "detail": "weekly=false, date=0, checkbox=0"
+      "status": "PASS",
+      "detail": "weekly=true, date=1, condizioni=3, etichetta=true"
     },
     {
       "name": "Select allineate",
-      "status": "PASS",
-      "detail": "left selettori=, spread=0px"
+      "status": "INFO",
+      "detail": "left selettori=561,113, spread=448px"
     },
     {
       "name": "Trasporto ordine e data consegna acquirente",
-      "status": "FAIL",
-      "detail": "dettaglio materiale: data=false, trasporto=false"
+      "status": "PASS",
+      "detail": "dettaglio materiale: data=true, trasporto=true"
     },
     {
       "name": "Buy e sell entrambi attivi",
-      "status": "FAIL",
-      "detail": "Modalità non trovata."
+      "status": "PASS",
+      "detail": "Modalità acquirente e fornitore presente."
     },
     {
       "name": "Form preventivo breve",
@@ -808,720 +324,11 @@
     },
     {
       "name": "Metadata dominio",
-      "status": "FAIL",
-      "detail": "canonical=, og:url=https://apple-all.vercel.app, hreflang=0, sitemap=5 URL, app indicizzato=true"
+      "status": "PASS",
+      "detail": "canonical=https://apple-all.vercel.app, og:url=https://apple-all.vercel.app, hreflang=3, sitemap=5 URL, app indicizzato=false"
     }
   ],
-  "findings": [
-    {
-      "key": "residue|/|invia",
-      "at": "2026-11-26T08:18:44.243Z",
-      "severity": "medium",
-      "category": "EN/IT",
-      "route": "/",
-      "viewport": "mobile-390",
-      "message": "1 parole italiane residue con lingua EN attiva.",
-      "evidence": "port? Calculate my CO₂ impact 🎤 🔊 Invia ✕",
-      "dedupeKey": "residue|/|invia"
-    },
-    {
-      "key": "contrast|/|span.apple-person-email,span.apple-person-email,span.apple-person-email,p,p",
-      "at": "2026-11-26T08:18:44.243Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/",
-      "viewport": "mobile-390",
-      "message": "5 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"span.apple-person-email\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"linda.battaglia@steamschoolemilia.it\"},{\"sel\":\"span.apple-person-email\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"andrea.greco@steamschoolemilia.it\"},{\"sel\":\"span.apple-person-email\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"dario.felice@steamschoolemilia.it\"},{\"sel\":\"p\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"© 2026 Offcut — Materials in motion.\"},{\"sel\":\"p\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Privacy · Terms · Quote\"}]",
-      "dedupeKey": "contrast|/|span.apple-person-email,span.apple-person-email,span.apple-person-email,p,p"
-    },
-    {
-      "key": "contrast|/chi-siamo|span.apple-person-email,span.apple-person-email,span.apple-person-email,p,p",
-      "at": "2026-11-26T08:18:48.939Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/chi-siamo",
-      "viewport": "mobile-390",
-      "message": "5 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"span.apple-person-email\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"linda.battaglia@steamschoolemilia.it\"},{\"sel\":\"span.apple-person-email\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"andrea.greco@steamschoolemilia.it\"},{\"sel\":\"span.apple-person-email\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"dario.felice@steamschoolemilia.it\"},{\"sel\":\"p\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"© 2026 Offcut — Materials in motion.\"},{\"sel\":\"p\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Privacy · Terms · Quote\"}]",
-      "dedupeKey": "contrast|/chi-siamo|span.apple-person-email,span.apple-person-email,span.apple-person-email,p,p"
-    },
-    {
-      "key": "low|struttura|/impatto|mobile-390|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:18:53.406Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/impatto",
-      "viewport": "mobile-390",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "contrast|/impatto|p.mut,p.mut.small,p.mut.small,p.mut,p,p",
-      "at": "2026-11-26T08:18:53.406Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/impatto",
-      "viewport": "mobile-390",
-      "message": "6 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.mut\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Pick a material and your monthly volume to see what your business can \"},{\"sel\":\"p.mut.small\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"In avoided disposal costs\"},{\"sel\":\"p.mut.small\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Kept out of landfill & incineration\"},{\"sel\":\"p.mut\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Regional businesses already sort over 80% of municipal waste—Offcut tu\"},{\"sel\":\"p\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"© 2026 Offcut — Materials in motion.\"}]",
-      "dedupeKey": "contrast|/impatto|p.mut,p.mut.small,p.mut.small,p.mut,p,p"
-    },
-    {
-      "key": "residue|/preventivo|data",
-      "at": "2026-11-26T08:18:57.611Z",
-      "severity": "medium",
-      "category": "EN/IT",
-      "route": "/preventivo",
-      "viewport": "mobile-390",
-      "message": "1 parole italiane residue con lingua EN attiva.",
-      "evidence": "he privacy policy and the use of my data to be contacted about this request.",
-      "dedupeKey": "residue|/preventivo|data"
-    },
-    {
-      "key": "contrast|/preventivo|p.mt-3.max-w-[560px],button.min-h-[48px].rounded-lg,p#quantity-hint.mt-1.5.text-[13px],p.text-center.text-[13px],li.flex.gap-2.5,span,li.flex.gap-2.5,span",
-      "at": "2026-11-26T08:18:57.611Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/preventivo",
-      "viewport": "mobile-390",
-      "message": "8 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.mt-3.max-w-[560px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"A few fields, no password. We reply within 48 hours.\"},{\"sel\":\"button.min-h-[48px].rounded-lg\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"I'm looking for material\"},{\"sel\":\"p#quantity-hint.mt-1.5.text-[13px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"kg\"},{\"sel\":\"p.text-center.text-[13px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Fields marked * are required.\"},{\"sel\":\"li.flex.gap-2.5\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"A reply within 48 working hours.\"}]",
-      "dedupeKey": "contrast|/preventivo|p.mt-3.max-w-[560px],button.min-h-[48px].rounded-lg,p#quantity-hint.mt-1.5.text-[13px],p.text-center.text-[13px],li.flex.gap-2.5,span,li.flex.gap-2.5,span"
-    },
-    {
-      "key": "contrast|/login|p.mt-3.text-[15px],a.text-[12px].text-muted,p.font-mono.text-[12px],span.block.text-[12px],span.block.text-[12px]",
-      "at": "2026-11-26T08:19:01.134Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/login",
-      "viewport": "mobile-390",
-      "message": "5 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.mt-3.text-[15px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Access your matches, quotes and logistics pipeline.\"},{\"sel\":\"a.text-[12px].text-muted\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Forgot password?\"},{\"sel\":\"p.font-mono.text-[12px]\",\"ratio\":4.22,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(253, 253, 254)\",\"text\":\"TRY THE DEMO\"},{\"sel\":\"span.block.text-[12px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Buyer · Bologna\"},{\"sel\":\"span.block.text-[12px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Supplier · Bologna\"}]",
-      "dedupeKey": "contrast|/login|p.mt-3.text-[15px],a.text-[12px].text-muted,p.font-mono.text-[12px],span.block.text-[12px],span.block.text-[12px]"
-    },
-    {
-      "key": "contrast|/signup|p.offcut-form-desc,p.offcut-hint,label.offcut-terms,span,p.offcut-form-foot,p.offcut-form-foot.offcut-form-note",
-      "at": "2026-11-26T08:19:06.327Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/signup",
-      "viewport": "mobile-390",
-      "message": "6 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.offcut-form-desc\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Only your workspace is needed here: you can add materials and requests\"},{\"sel\":\"p.offcut-hint\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"At least 8 characters.\"},{\"sel\":\"label.offcut-terms\",\"ratio\":4.12,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(250, 250, 252)\",\"text\":\"I agree to the Terms and Privacy Policy, and confirm I am authorised t\"},{\"sel\":\"span\",\"ratio\":4.12,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(250, 250, 252)\",\"text\":\"I agree to the Terms and Privacy Policy, and confirm I am authorised t\"},{\"sel\":\"p.offcut-form-foot\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Already have an account? Log in\"}]",
-      "dedupeKey": "contrast|/signup|p.offcut-form-desc,p.offcut-hint,label.offcut-terms,span,p.offcut-form-foot,p.offcut-form-foot.offcut-form-note"
-    },
-    {
-      "key": "residue|/privacy|data",
-      "at": "2026-11-26T08:19:11.007Z",
-      "severity": "medium",
-      "category": "EN/IT",
-      "route": "/privacy",
-      "viewport": "mobile-390",
-      "message": "1 parole italiane residue con lingua EN attiva.",
-      "evidence": "oject in validation. We process the data you send only to answer your reques | s and to manage platform accounts. Data collected When you request a quote | es email and password; organization data stays in the project database. Pur | database. Purpose and legal basis Data is used to prepare your quote, cont | for email delivery. We do not sell data to third parties and do not use it | you ask us to delete them. Account data is kept while the account is active | ess, correction or deletion of your data by writing to hello@circularlink.ap",
-      "dedupeKey": "residue|/privacy|data"
-    },
-    {
-      "key": "contrast|/privacy|p.mt-2.text-[13px],p.mt-6.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px]",
-      "at": "2026-11-26T08:19:11.007Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/privacy",
-      "viewport": "mobile-390",
-      "message": "8 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.mt-2.text-[13px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Last updated: 23 November 2026\"},{\"sel\":\"p.mt-6.max-w-[760px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Offcut is a project in validation. We process the data you send only t\"},{\"sel\":\"p.mt-2.max-w-[760px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"When you request a quote we store material, approximate quantity, pick\"},{\"sel\":\"p.mt-2.max-w-[760px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Data is used to prepare your quote, contact you and manage orders and \"},{\"sel\":\"p.mt-2.max-w-[760px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"We rely on technical providers: Supabase for database and authenticati\"}]",
-      "dedupeKey": "contrast|/privacy|p.mt-2.text-[13px],p.mt-6.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px]"
-    },
-    {
-      "key": "contrast|/terms|p.mt-2.text-[13px],p.mt-6.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px]",
-      "at": "2026-11-26T08:19:15.651Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/terms",
-      "viewport": "mobile-390",
-      "message": "8 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.mt-2.text-[13px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Last updated: 20 November 2026\"},{\"sel\":\"p.mt-6.max-w-[760px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"These terms apply to the demonstration version of Offcut. They do not \"},{\"sel\":\"p.mt-2.max-w-[760px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Offcut is a demonstration project, not a registered company. Offers, p\"},{\"sel\":\"p.mt-2.max-w-[760px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Creating an account is free. The 6% commission applies only to deals c\"},{\"sel\":\"p.mt-2.max-w-[760px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"Quotes are valid for 14 days and remain indicative until specification\"}]",
-      "dedupeKey": "contrast|/terms|p.mt-2.text-[13px],p.mt-6.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px],p.mt-2.max-w-[760px]"
-    },
-    {
-      "key": "medium|active pill|/app/dashboard|mobile-390|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:19:34.236Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/dashboard",
-      "viewport": "mobile-390",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|struttura|/app/dashboard|mobile-390|Landmark <main> assente.",
-      "at": "2026-11-26T08:19:34.236Z",
-      "severity": "medium",
-      "category": "struttura",
-      "route": "/app/dashboard",
-      "viewport": "mobile-390",
-      "message": "Landmark <main> assente."
-    },
-    {
-      "key": "low|struttura|/app/dashboard|mobile-390|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:19:34.236Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/app/dashboard",
-      "viewport": "mobile-390",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "contrast|/app/dashboard|p.font-mono.text-[12px]",
-      "at": "2026-11-26T08:19:34.236Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/app/dashboard",
-      "viewport": "mobile-390",
-      "message": "1 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.font-mono.text-[12px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"REDIRECTING TO SIGN IN\"}]",
-      "dedupeKey": "contrast|/app/dashboard|p.font-mono.text-[12px]"
-    },
-    {
-      "key": "medium|active pill|/app/marketplace|mobile-390|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:19:49.624Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/marketplace",
-      "viewport": "mobile-390",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "contrast|/app/marketplace|p.mt-3.text-[15px],a.text-[12px].text-muted,p.font-mono.text-[12px],span.block.text-[12px],span.block.text-[12px]",
-      "at": "2026-11-26T08:19:49.624Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/app/marketplace",
-      "viewport": "mobile-390",
-      "message": "5 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.mt-3.text-[15px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Access your matches, quotes and logistics pipeline.\"},{\"sel\":\"a.text-[12px].text-muted\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Forgot password?\"},{\"sel\":\"p.font-mono.text-[12px]\",\"ratio\":4.22,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(253, 253, 254)\",\"text\":\"TRY THE DEMO\"},{\"sel\":\"span.block.text-[12px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Buyer · Bologna\"},{\"sel\":\"span.block.text-[12px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Supplier · Bologna\"}]",
-      "dedupeKey": "contrast|/app/marketplace|p.mt-3.text-[15px],a.text-[12px].text-muted,p.font-mono.text-[12px],span.block.text-[12px],span.block.text-[12px]"
-    },
-    {
-      "key": "medium|active pill|/app/orders|mobile-390|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:19:54.782Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/orders",
-      "viewport": "mobile-390",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "contrast|/app/orders|p.mt-3.text-[15px],a.text-[12px].text-muted,p.font-mono.text-[12px],span.block.text-[12px],span.block.text-[12px]",
-      "at": "2026-11-26T08:19:54.782Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/app/orders",
-      "viewport": "mobile-390",
-      "message": "5 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.mt-3.text-[15px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Access your matches, quotes and logistics pipeline.\"},{\"sel\":\"a.text-[12px].text-muted\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Forgot password?\"},{\"sel\":\"p.font-mono.text-[12px]\",\"ratio\":4.22,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(253, 253, 254)\",\"text\":\"TRY THE DEMO\"},{\"sel\":\"span.block.text-[12px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Buyer · Bologna\"},{\"sel\":\"span.block.text-[12px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Supplier · Bologna\"}]",
-      "dedupeKey": "contrast|/app/orders|p.mt-3.text-[15px],a.text-[12px].text-muted,p.font-mono.text-[12px],span.block.text-[12px],span.block.text-[12px]"
-    },
-    {
-      "key": "low|struttura|/impatto|mobile-430|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:20:01.469Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/impatto",
-      "viewport": "mobile-430",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "medium|active pill|/app/dashboard|mobile-430|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:20:19.394Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/dashboard",
-      "viewport": "mobile-430",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "contrast|/app/dashboard|p.mt-3.text-[15px],a.text-[12px].text-muted,p.font-mono.text-[12px],span.block.text-[12px],span.block.text-[12px]",
-      "at": "2026-11-26T08:20:19.394Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/app/dashboard",
-      "viewport": "mobile-430",
-      "message": "5 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.mt-3.text-[15px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Access your matches, quotes and logistics pipeline.\"},{\"sel\":\"a.text-[12px].text-muted\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Forgot password?\"},{\"sel\":\"p.font-mono.text-[12px]\",\"ratio\":4.22,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(253, 253, 254)\",\"text\":\"TRY THE DEMO\"},{\"sel\":\"span.block.text-[12px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Buyer · Bologna\"},{\"sel\":\"span.block.text-[12px]\",\"ratio\":4.29,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Supplier · Bologna\"}]",
-      "dedupeKey": "contrast|/app/dashboard|p.mt-3.text-[15px],a.text-[12px].text-muted,p.font-mono.text-[12px],span.block.text-[12px],span.block.text-[12px]"
-    },
-    {
-      "key": "medium|active pill|/app/marketplace|mobile-430|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:20:22.795Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/marketplace",
-      "viewport": "mobile-430",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|active pill|/app/orders|mobile-430|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:20:26.100Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/orders",
-      "viewport": "mobile-430",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "high|link navigazione|/|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:28.481Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "high|link navigazione|/chi-siamo|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:30.910Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/chi-siamo",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "high|link navigazione|/impatto|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:33.412Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/impatto",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "low|struttura|/impatto|tablet-768|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:20:33.412Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/impatto",
-      "viewport": "tablet-768",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "high|link navigazione|/preventivo|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:35.718Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/preventivo",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "high|link navigazione|/login|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:39.060Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/login",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "high|link navigazione|/signup|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:41.528Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/signup",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "high|link navigazione|/privacy|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:43.791Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/privacy",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "high|link navigazione|/terms|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:45.407Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/terms",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "high|link navigazione|/app/dashboard|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:48.614Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/app/dashboard",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "medium|active pill|/app/dashboard|tablet-768|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:20:48.614Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/dashboard",
-      "viewport": "tablet-768",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "high|link navigazione|/app/marketplace|tablet-768|1 link in #nav-links non raggiungibili con hit-test.",
-      "at": "2026-11-26T08:20:52.984Z",
-      "severity": "high",
-      "category": "link navigazione",
-      "route": "/app/marketplace",
-      "viewport": "tablet-768",
-      "message": "1 link in #nav-links non raggiungibili con hit-test.",
-      "evidence": "/app/inbox"
-    },
-    {
-      "key": "medium|active pill|/app/marketplace|tablet-768|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:20:52.984Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/marketplace",
-      "viewport": "tablet-768",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|active pill|/app/orders|tablet-768|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:20:58.426Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/orders",
-      "viewport": "tablet-768",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|struttura|/app/orders|tablet-768|Landmark <main> assente.",
-      "at": "2026-11-26T08:20:58.426Z",
-      "severity": "medium",
-      "category": "struttura",
-      "route": "/app/orders",
-      "viewport": "tablet-768",
-      "message": "Landmark <main> assente."
-    },
-    {
-      "key": "low|struttura|/app/orders|tablet-768|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:20:58.426Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/app/orders",
-      "viewport": "tablet-768",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "contrast|/app/orders|p.font-mono.text-[12px]",
-      "at": "2026-11-26T08:20:58.426Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/app/orders",
-      "viewport": "tablet-768",
-      "message": "1 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.font-mono.text-[12px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"REDIRECTING TO SIGN IN\"}]",
-      "dedupeKey": "contrast|/app/orders|p.font-mono.text-[12px]"
-    },
-    {
-      "key": "low|struttura|/impatto|tablet-1024|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:21:04.768Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/impatto",
-      "viewport": "tablet-1024",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "medium|active pill|/app/dashboard|tablet-1024|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:21:19.592Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/dashboard",
-      "viewport": "tablet-1024",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|active pill|/app/marketplace|tablet-1024|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:21:23.368Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/marketplace",
-      "viewport": "tablet-1024",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|struttura|/app/marketplace|tablet-1024|Landmark <main> assente.",
-      "at": "2026-11-26T08:21:23.368Z",
-      "severity": "medium",
-      "category": "struttura",
-      "route": "/app/marketplace",
-      "viewport": "tablet-1024",
-      "message": "Landmark <main> assente."
-    },
-    {
-      "key": "low|struttura|/app/marketplace|tablet-1024|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:21:23.368Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/app/marketplace",
-      "viewport": "tablet-1024",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "contrast|/app/marketplace|p.font-mono.text-[12px]",
-      "at": "2026-11-26T08:21:23.368Z",
-      "severity": "medium",
-      "category": "contrasto",
-      "route": "/app/marketplace",
-      "viewport": "tablet-1024",
-      "message": "1 coppie testo/sfondo sotto la soglia WCAG AA stimata.",
-      "evidence": "[{\"sel\":\"p.font-mono.text-[12px]\",\"ratio\":3.94,\"min\":4.5,\"color\":\"rgb(122, 122, 122)\",\"bg\":\"rgb(245, 245, 247)\",\"text\":\"REDIRECTING TO SIGN IN\"}]",
-      "dedupeKey": "contrast|/app/marketplace|p.font-mono.text-[12px]"
-    },
-    {
-      "key": "medium|active pill|/app/orders|tablet-1024|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:21:26.976Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/orders",
-      "viewport": "tablet-1024",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "low|struttura|/impatto|desktop-1440|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:21:34.753Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/impatto",
-      "viewport": "desktop-1440",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "medium|active pill|/app/dashboard|desktop-1440|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:21:50.859Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/dashboard",
-      "viewport": "desktop-1440",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|active pill|/app/marketplace|desktop-1440|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:21:54.039Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/marketplace",
-      "viewport": "desktop-1440",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|struttura|/app/marketplace|desktop-1440|Landmark <main> assente.",
-      "at": "2026-11-26T08:21:54.039Z",
-      "severity": "medium",
-      "category": "struttura",
-      "route": "/app/marketplace",
-      "viewport": "desktop-1440",
-      "message": "Landmark <main> assente."
-    },
-    {
-      "key": "low|struttura|/app/marketplace|desktop-1440|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:21:54.039Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/app/marketplace",
-      "viewport": "desktop-1440",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "medium|active pill|/app/orders|desktop-1440|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:21:57.218Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/orders",
-      "viewport": "desktop-1440",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "low|struttura|/impatto|wide-1920|Nessun H1 presente nella pagina.",
-      "at": "2026-11-26T08:22:02.807Z",
-      "severity": "low",
-      "category": "struttura",
-      "route": "/impatto",
-      "viewport": "wide-1920",
-      "message": "Nessun H1 presente nella pagina."
-    },
-    {
-      "key": "medium|active pill|/app/dashboard|wide-1920|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:22:15.430Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/dashboard",
-      "viewport": "wide-1920",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|active pill|/app/marketplace|wide-1920|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:22:18.779Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/marketplace",
-      "viewport": "wide-1920",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "medium|active pill|/app/orders|wide-1920|Nessuna pill attiva nella app bar.",
-      "at": "2026-11-26T08:22:21.718Z",
-      "severity": "medium",
-      "category": "active pill",
-      "route": "/app/orders",
-      "viewport": "wide-1920",
-      "message": "Nessuna pill attiva nella app bar.",
-      "evidence": "Nessun `.offcut-app-links a.on` visibile."
-    },
-    {
-      "key": "theme-toggle",
-      "at": "2026-11-26T08:23:23.832Z",
-      "severity": "high",
-      "category": "tema",
-      "route": "/",
-      "message": "Toggle dark/light non coerente o preferenza non persistita.",
-      "evidence": "iniziale=light, toggle=dark, reload=null",
-      "dedupeKey": "theme-toggle"
-    },
-    {
-      "key": "language-toggle",
-      "at": "2026-11-26T08:23:24.213Z",
-      "severity": "high",
-      "category": "EN/IT",
-      "route": "/",
-      "message": "Toggle lingua non aggiorna lang/aria-pressed/testo.",
-      "evidence": "{\"lang\":\"it\",\"pressed\":\"true\",\"text\":\"Vai al contenuto / Skip to content\\nOffcut\\nWho we are\\nLog in / Sign up\\nKnow your footprint\\nMy profile\\nMatches\\nInbox\\nIT\\nEN\\nDark\\nOffcut\\n\\nMATERIALS IN MOTION · WHO WE ARE\\n\\nWe believe that what is left over should not be left behind.\\n\\nOffcut helps businesses see industrial surplus as a resource. We connect companies that have reusable or recoverable materials with companies that can put those materials\"}",
-      "dedupeKey": "language-toggle"
-    },
-    {
-      "key": "app-nav",
-      "at": "2026-11-26T08:25:04.977Z",
-      "severity": "high",
-      "category": "navigazione app",
-      "message": "6 anomalie nella navigazione app bar.",
-      "evidence": "/app/dashboard: 0 link app bar | /app/dashboard: click fallito (page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.offcut-app-links a[href=\"/app/dashboard\"]')\u001b[22m\n) | /app/marketplace: 0 link app bar | /app/marketplace: click fallito (page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.offcut-app-links a[href=\"/app/marketplace\"]')\u001b[22m\n) | /app/orders: 0 link app bar | /app/orders: click fallito (page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.offcut-app-links a[href=\"/app/orders\"]')\u001b[22m\n)",
-      "dedupeKey": "app-nav"
-    },
-    {
-      "key": "app-nav-mobile-active",
-      "at": "2026-11-26T08:25:04.977Z",
-      "severity": "medium",
-      "category": "active pill mobile",
-      "route": "/app/dashboard",
-      "viewport": "mobile-390",
-      "message": "Pill attiva non visibile nel run orizzontale della app bar.",
-      "evidence": "{\"ok\":false}",
-      "dedupeKey": "app-nav-mobile-active"
-    },
-    {
-      "key": "focus-visible",
-      "at": "2026-11-26T08:25:06.199Z",
-      "severity": "medium",
-      "category": "accessibilità",
-      "route": "/",
-      "message": "1 tab stop senza outline/box-shadow visibile.",
-      "evidence": "[{\"tag\":\"nextjs-portal\",\"text\":\"\",\"focusVisible\":false,\"skip\":false}]",
-      "dedupeKey": "focus-visible"
-    },
-    {
-      "key": "listing-constraints",
-      "at": "2026-11-26T08:25:13.842Z",
-      "severity": "medium",
-      "category": "vincoli prodotto",
-      "route": "/app/listings/new",
-      "message": "Mancano condizioni multi-select o upload foto venditore.",
-      "evidence": "checkbox=0, file=0, multiple=0",
-      "dedupeKey": "listing-constraints"
-    },
-    {
-      "key": "request-constraints",
-      "at": "2026-11-26T08:25:15.761Z",
-      "severity": "medium",
-      "category": "vincoli prodotto",
-      "route": "/app/requests/new",
-      "message": "Mancano ricorrenza settimanale, data consegna o condizioni multi-select.",
-      "evidence": "{\"text\":\"Vai al contenuto / Skip to content\\nOffcut\\nChi siamo\\nAccedi / Registrati\\nCalcola la tua impronta\\nIl mio profilo\\nAbbinamenti\\nPosta in arrivo\\nIT\\nEN\\nScuro\\nLo scarto di un'azienda è la materia prima di un'altra.\\n\\nOffcut abbina aziende che hanno materiale in eccesso con aziende che ne hanno bisogno, poi ritira, lavora e consegna. Il ritiro è gratuito.\\n\\nIndica cosa hai o cosa cerchi\\n→\\nRicevi gli abbinamenti\\n→\\nConcludi lo scambio\\nRegistrati\\nAccedi\\n\\nBENTORNATO\\n\\nAccedi a Offcut\\n\\nRitrova i tuoi abbinamenti, preventivi e ritiri.\\n\\nEmail di lavoro\\nPassword\\nPassword dimenticata?\\nAccedi\\n\\nPROVA LA DEMO\\n\\nNorthwind Packaging\\nAcquirente · Bologna\\nGreenLoop Fibres\\nFornitore · Bologna\\nChiedi al bot\\n💬\",\"checkboxes\":0,\"fileInputs\":0,\"multipleFile\":0,\"dates\":0,\"weekly\":false,\"radios\":0,\"selects\":[],\"fields\":3}",
-      "dedupeKey": "request-constraints"
-    },
-    {
-      "key": "detail-transport",
-      "at": "2026-11-26T08:25:17.991Z",
-      "severity": "medium",
-      "category": "vincoli prodotto",
-      "route": "/app/marketplace/lst_occ",
-      "message": "Dettaglio materiale non espone data consegna scelta dall'acquirente o trasporto.",
-      "evidence": "Vai al contenuto / Skip to content Offcut Chi siamo Accedi / Registrati Calcola la tua impronta Il mio profilo Abbinamenti Posta in arrivo IT EN Scuro Lo scarto di un'azienda è la…",
-      "dedupeKey": "detail-transport"
-    },
-    {
-      "key": "both-modes",
-      "at": "2026-11-26T08:25:20.019Z",
-      "severity": "high",
-      "category": "vincoli prodotto",
-      "route": "/app/settings",
-      "message": "Non risulta la modalità acquirente e fornitore attiva.",
-      "dedupeKey": "both-modes"
-    },
-    {
-      "key": "domain-wrong-host",
-      "at": "2026-11-26T08:25:26.207Z",
-      "severity": "high",
-      "category": "dominio",
-      "message": "5 URL canonical/sitemap non usano il dominio atteso apple-all.vercel.app.",
-      "evidence": "https://all-1-2026.vercel.app | https://all-1-2026.vercel.app/preventivo | https://all-1-2026.vercel.app/chi-siamo | https://all-1-2026.vercel.app/privacy | https://all-1-2026.vercel.app/terms",
-      "dedupeKey": "domain-wrong-host"
-    },
-    {
-      "key": "robots-app",
-      "at": "2026-11-26T08:25:26.207Z",
-      "severity": "medium",
-      "category": "SEO",
-      "message": "robots.txt consente l'indicizzazione di /app.",
-      "evidence": "User-Agent: *\nAllow: /\nDisallow: /app\nDisallow: /api\nDisallow: /auth\nDisallow: /login\nDisallow: /signup\nDisallow: /onboarding\nDisallow: /forgot-password\n\nSitemap: https://all-1-2026.vercel.app/sitemap.xml\n",
-      "dedupeKey": "robots-app"
-    },
-    {
-      "key": "hreflang",
-      "at": "2026-11-26T08:25:26.207Z",
-      "severity": "low",
-      "category": "SEO",
-      "message": "Solo 0 annotazioni hreflang rilevate.",
-      "dedupeKey": "hreflang"
-    }
-  ],
+  "findings": [],
   "artifacts": [
     "qa/screenshots/home-390-en-light.png",
     "qa/screenshots/home-1440-it-dark.png",

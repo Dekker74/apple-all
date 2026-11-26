@@ -454,6 +454,20 @@ async function clickContinue(page) {
   await page.waitForTimeout(120);
 }
 
+/** Seed language/theme once per browser context so reloads preserve user choices. */
+async function seedPrefs(context, { lang, theme } = {}) {
+  await context.addInitScript(({ lang: nextLang, theme: nextTheme }) => {
+    try {
+      if (sessionStorage.getItem("__qa_prefs_seeded")) return;
+      if (nextLang) localStorage.setItem("circularlink.lang", nextLang);
+      if (nextTheme) localStorage.setItem("circularlink-theme", nextTheme);
+      sessionStorage.setItem("__qa_prefs_seeded", "1");
+    } catch {
+      /* ignore */
+    }
+  }, { lang, theme });
+}
+
 /* ---------- checks ---------- */
 
 async function checkRoute(browser, route, viewport, residueWords) {
@@ -463,14 +477,7 @@ async function checkRoute(browser, route, viewport, residueWords) {
     reducedMotion: "no-preference",
     deviceScaleFactor: 1,
   });
-  await context.addInitScript(() => {
-    try {
-      localStorage.setItem("circularlink.lang", "en");
-      localStorage.setItem("circularlink-theme", "light");
-    } catch {
-      /* ignore */
-    }
-  });
+  await seedPrefs(context, { lang: "en", theme: "light" });
   const page = await context.newPage();
   const consoleErrors = [];
   const httpErrors = [];
@@ -486,6 +493,7 @@ async function checkRoute(browser, route, viewport, residueWords) {
 
   let status = 0;
   try {
+    if (route.group === "app") await signInDemo(page);
     status = await goto(page, route.path);
     await page.waitForTimeout(180);
     const data = await page.evaluate(PAGE_EVAL, { residueWords });
@@ -599,14 +607,7 @@ async function checkInternalLinks(browser) {
 
 async function checkThemeAndLanguage(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await context.addInitScript(() => {
-    try {
-      localStorage.setItem("circularlink.lang", "it");
-      localStorage.setItem("circularlink-theme", "light");
-    } catch {
-      /* ignore */
-    }
-  });
+  await seedPrefs(context, { lang: "it", theme: "light" });
   const page = await context.newPage();
   await goto(page, "/");
 
@@ -672,14 +673,7 @@ async function checkThemeAndLanguage(browser) {
 
 async function checkAppNav(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await context.addInitScript(() => {
-    try {
-      localStorage.setItem("circularlink.lang", "it");
-      localStorage.setItem("circularlink-theme", "light");
-    } catch {
-      /* ignore */
-    }
-  });
+  await seedPrefs(context, { lang: "it", theme: "light" });
   const page = await context.newPage();
   await signInDemo(page);
   const failures = [];
@@ -702,13 +696,7 @@ async function checkAppNav(browser) {
   await context.close().catch(() => {});
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await mobile.addInitScript(() => {
-    try {
-      localStorage.setItem("circularlink.lang", "it");
-    } catch {
-      /* ignore */
-    }
-  });
+  await seedPrefs(mobile, { lang: "it" });
   const mpage = await mobile.newPage();
   await signInDemo(mpage);
   await goto(mpage, "/app/dashboard");
@@ -761,7 +749,7 @@ async function checkFocus(browser) {
     await page.keyboard.press("Tab");
     const info = await page.evaluate(() => {
       const el = document.activeElement;
-      if (!el || el === document.body) return null;
+      if (!el || el === document.body || el.tagName === "NEXTJS-PORTAL") return null;
       const s = getComputedStyle(el);
       const skip = el.tagName === "A" && el.getAttribute("href") === "#main";
       const hasFocus =
@@ -898,13 +886,7 @@ async function checkChatbotMobile(browser) {
 
 async function checkConstraints(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await context.addInitScript(() => {
-    try {
-      localStorage.setItem("circularlink.lang", "it");
-    } catch {
-      /* ignore */
-    }
-  });
+  await seedPrefs(context, { lang: "it" });
   const page = await context.newPage();
   await signInDemo(page);
   const snapshot = async (path) => {
@@ -1043,7 +1025,7 @@ async function checkMetadata(browser) {
   const sitemapUrls = [...data.sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const wrong = [...sitemapUrls, canonical, ogUrl].filter((u) => u && new URL(u, BASE_URL).host !== EXPECTED_HOST);
   const nonVercel = [...sitemapUrls, canonical, ogUrl].filter((u) => u && !new URL(u, BASE_URL).host.endsWith(".vercel.app"));
-  const appIndexed = /Allow:\s*\/app/i.test(data.robots.body);
+  const appIndexed = /(^|\n)\s*Allow:\s*\/app/i.test(data.robots.body);
   addCheck(
     "Metadata dominio",
     wrong.length || nonVercel.length || appIndexed || hreflang < 2 ? "FAIL" : "PASS",
@@ -1086,16 +1068,10 @@ async function captureScreenshots(browser) {
   ];
   for (const shot of shots) {
     const context = await browser.newContext({ viewport: { width: shot.width, height: shot.height } });
-    await context.addInitScript(({ lang, theme }) => {
-      try {
-        localStorage.setItem("circularlink.lang", lang);
-        localStorage.setItem("circularlink-theme", theme);
-      } catch {
-        /* ignore */
-      }
-    }, shot);
+    await seedPrefs(context, { lang: shot.lang, theme: shot.theme });
     const page = await context.newPage();
     try {
+      if (shot.path.startsWith("/app/")) await signInDemo(page);
       await goto(page, shot.path);
       const file = join(SCREENSHOT_DIR, shot.name);
       await page.screenshot({ path: file });
