@@ -1,6 +1,6 @@
 # Offcut 2.1 — report finale di rifinitura
 
-Data: 2026-11-26 · Branch: `feature/offcut-v2.1-polish` · Commit finale: `PENDING_COMMIT` (locale, non pushato)
+Data: 2026-11-26 · Branch: `feature/offcut-v2.1-polish` · Commit finale: `git rev-parse HEAD` (HEAD locale della branch, non pushato; SHA esatto riportato nella risposta finale). Commit dei sorgenti e degli artefatti: `ac61a94c7beb0ff52d38e94db11952bac11af1a5`.
 
 ## Stati
 
