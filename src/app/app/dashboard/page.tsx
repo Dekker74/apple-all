@@ -447,7 +447,7 @@ export default function DashboardPage() {
                 })
               ) : (
                 <div className="px-5 py-8 text-center">
-                  <CircleAlert className="mx-auto size-4 text-muted/60" />
+                  <CircleAlert className="mx-auto size-4 text-muted" />
                   <p className="mt-2 text-[11.5px] text-muted">{t("Nessun blocco. Il flusso è regolare.")}</p>
                 </div>
               )}
@@ -626,7 +626,7 @@ export default function DashboardPage() {
         </SectionPanel>
       </div>
 
-      <p className="flex items-center justify-center gap-1.5 pb-2 text-center font-mono text-[11px] uppercase tracking-[0.12em] text-muted/60">
+      <p className="flex items-center justify-center gap-1.5 pb-2 text-center font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
         {t("Mercato MVP: carta e cartone · legno · plastica — Emilia-Romagna, area di Bologna")}
       </p>
     </div>

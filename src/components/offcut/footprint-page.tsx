@@ -90,7 +90,7 @@ export function FootprintPage() {
   return (
     <OffcutShell>
       <section data-v="footprint">
-        <h2>{c.title}</h2>
+        <h1>{c.title}</h1>
         <p className="mut" style={{ marginTop: 6, maxWidth: 560 }}>{c.sub}</p>
         <div className="fp-wrap">
           <div className="card">

@@ -254,7 +254,7 @@ export function AssistantBot() {
               onChange={(e) => setInput(e.target.value)}
               placeholder={c.placeholder}
               autoComplete="off"
-              className="h-10 flex-1 rounded-xl border border-line bg-white px-3 text-[16px] text-ink placeholder:text-muted/60 focus-visible:border-moss sm:text-[14px]"
+              className="h-10 flex-1 rounded-xl border border-line bg-white px-3 text-[16px] text-ink placeholder:text-muted focus-visible:border-moss sm:text-[14px]"
             />
             <button
               type="submit"

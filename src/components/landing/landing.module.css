@@ -10,7 +10,7 @@
   --line-strong: #c7c7cc;
   --forest: #153d32;
   --forest-deep: #0d211b;
-  --accent: #6f9c57;
+  --accent: #4f743b;
   --focus: #14532d;
 
   width: 100%;
@@ -49,7 +49,7 @@
   overflow-wrap: break-word;
 }
 
-.page a {
+.page a:not(.button) {
   color: inherit;
   text-decoration: none;
 }
@@ -533,8 +533,8 @@
   line-height: 1.65;
 }
 
-.supplierPanel > p:not(.kickerOnDark) {
-  color: rgba(255, 255, 255, 0.74);
+.supplierPanel.audiencePanel > p:not(.kickerOnDark) {
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .checkList {

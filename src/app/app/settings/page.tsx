@@ -748,7 +748,7 @@ export default function SettingsPage() {
         </div>
       ) : null}
 
-      <p className="flex items-center justify-center gap-1.5 pb-2 text-center font-mono text-[12px] uppercase tracking-[0.14em] text-muted/60">
+      <p className="flex items-center justify-center gap-1.5 pb-2 text-center font-mono text-[12px] uppercase tracking-[0.14em] text-muted">
         <Trash2 className="size-3" /> {t("L'eliminazione dello spazio di lavoro richiede una richiesta al supporto in questa versione MVP")}
       </p>
     </div>
