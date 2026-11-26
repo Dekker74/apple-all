@@ -90,6 +90,7 @@ const shots = [
   { name: "settings-tablet-light-it", width: 768, height: 1024, lang: "it", theme: "light", path: "/app/settings", auth: true },
 ];
 
+let failures = 0;
 const only = process.env.SHOT;
 for (const shot of shots) {
   if (only && shot.name !== only) continue;
@@ -101,6 +102,7 @@ for (const shot of shots) {
     await page.screenshot({ path: target, fullPage: Boolean(shot.fullPage) });
     console.log(`[visual] ${shot.name}`);
   } catch (err) {
+    failures += 1;
     console.error(`[visual] FAIL ${shot.name}: ${err.message}`);
   } finally {
     await context.close().catch(() => {});
@@ -108,3 +110,5 @@ for (const shot of shots) {
 }
 
 await browser.close();
+if (failures) process.exitCode = 1;
+console.log(`[visual] ${shots.length - (only ? 1 : 0) - failures}/${only ? 1 : shots.length} screenshot, ${failures} errori`);

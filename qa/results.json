@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-26T10:04:30.752Z",
+    "generatedAt": "2026-11-26T11:26:17.828Z",
     "baseUrl": "http://127.0.0.1:3100",
     "expectedHost": "apple-all.vercel.app",
     "node": "v22.23.5",
@@ -8,6 +8,248 @@
     "playwright": "/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs"
   },
   "coverage": [
+    {
+      "route": "/",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/chi-siamo",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/impatto",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/preventivo",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/login",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 2,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/signup",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 2,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/privacy",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/terms",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/app/dashboard",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/app/marketplace",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/app/orders",
+      "viewport": "mobile-360",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/chi-siamo",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/impatto",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/preventivo",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/login",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 2,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/signup",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 2,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/privacy",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/terms",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/app/dashboard",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/app/marketplace",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
+    {
+      "route": "/app/orders",
+      "viewport": "mobile-375",
+      "status": 200,
+      "h1": 1,
+      "overflowPx": 0,
+      "consoleErrors": 0,
+      "httpErrors": 0,
+      "brokenImages": 0,
+      "residue": 0
+    },
     {
       "route": "/",
       "viewport": "mobile-390",

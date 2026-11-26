@@ -1,6 +1,6 @@
 # Offcut — Report QA premium redesign
 
-- Generato: 2026-11-26T10:04:30.752Z
+- Generato: 2026-11-26T11:26:17.828Z
 - Base URL: http://127.0.0.1:3100
 - Browser: Playwright Chromium (/root/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs)
 - Modalità: full
@@ -16,12 +16,34 @@
 | low | 0 |
 | info | 0 |
 
-Route validate: 66 combinazioni route × viewport.
+Route validate: 88 combinazioni route × viewport.
 
 ## Copertura
 
 | Route | Viewport | HTTP | H1 | Overflow px | Console err | HTTP err | Immagini rotte | EN residue |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| / | mobile-360 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /chi-siamo | mobile-360 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /impatto | mobile-360 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /preventivo | mobile-360 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /login | mobile-360 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /signup | mobile-360 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /privacy | mobile-360 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /terms | mobile-360 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/dashboard | mobile-360 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/marketplace | mobile-360 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/orders | mobile-360 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| / | mobile-375 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /chi-siamo | mobile-375 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /impatto | mobile-375 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /preventivo | mobile-375 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /login | mobile-375 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /signup | mobile-375 | 200 | 2 | 0 | 0 | 0 | 0 | 0 |
+| /privacy | mobile-375 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /terms | mobile-375 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/dashboard | mobile-375 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/marketplace | mobile-375 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
+| /app/orders | mobile-375 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | / | mobile-390 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | /chi-siamo | mobile-390 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
 | /impatto | mobile-390 | 200 | 1 | 0 | 0 | 0 | 0 | 0 |
