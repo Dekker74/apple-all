@@ -413,11 +413,25 @@ header#top nav {
   gap: 1px;
   min-width: 0;
   overflow-x: auto;
-  scrollbar-width: none;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--apple-blue) transparent;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
 }
 
 header#top nav::-webkit-scrollbar {
-  display: none;
+  display: block;
+  height: 3px;
+}
+
+header#top nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+header#top nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--apple-blue);
 }
 
 header#top nav a {
@@ -1824,6 +1838,34 @@ section[data-v="auth"] .seg a.on {
 
   .offcut-app-search {
     width: 120px;
+  }
+
+  /* Tablet: give the public nav its own row so no link is clipped by the
+     utility cluster at 768 px. */
+  :root {
+    --header-h: 76px;
+  }
+
+  header#top {
+    height: var(--header-h);
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 2px 4px;
+    padding: 6px 18px;
+  }
+
+  header#top .brand {
+    order: 0;
+  }
+
+  header#top .ctrl-group {
+    order: 1;
+  }
+
+  header#top nav {
+    order: 2;
+    flex: 0 0 100%;
+    width: 100%;
   }
 
   .apple-tile {

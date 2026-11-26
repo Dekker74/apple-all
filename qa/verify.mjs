@@ -439,6 +439,21 @@ async function goto(page, path) {
   return response?.status() || 0;
 }
 
+/** Open the demo workspace so app-route checks see the real authenticated shell. */
+async function signInDemo(page) {
+  await goto(page, "/login");
+  const demo = page.locator('button[aria-label*="buyer"], button[aria-label*="acquirente"]').first();
+  await demo.waitFor({ state: "visible", timeout: 15000 });
+  await demo.click();
+  await page.waitForURL(/\/app\/dashboard/, { timeout: 15000 }).catch(() => {});
+  await page.waitForSelector(".offcut-app-links a", { timeout: 15000 });
+}
+
+async function clickContinue(page) {
+  await page.getByRole("button", { name: /^(Continua|Continue)$/ }).click();
+  await page.waitForTimeout(120);
+}
+
 /* ---------- checks ---------- */
 
 async function checkRoute(browser, route, viewport, residueWords) {
@@ -608,7 +623,7 @@ async function checkThemeAndLanguage(browser) {
     bodyBg: getComputedStyle(document.body).backgroundColor,
   }));
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(250);
+  await page.waitForFunction(() => document.documentElement.hasAttribute("data-theme"), null, { timeout: 10000 }).catch(() => {});
   const persisted = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
   const themeOk = before.theme === "light" && toggled.theme === "dark" && toggled.darkClass && persisted === "dark";
   addCheck("Dark/light + persistenza", themeOk ? "PASS" : "FAIL", `iniziale=${before.theme}, dopo toggle=${toggled.theme}, dopo reload=${persisted}, bodyBg=${toggled.bodyBg}`);
@@ -623,9 +638,18 @@ async function checkThemeAndLanguage(browser) {
     });
   }
 
+  await page.waitForFunction(
+    () => document.documentElement.lang === "it" && document.body.innerText.includes("Chi siamo"),
+    null,
+    { timeout: 10000 },
+  ).catch(() => {});
   const itText = await page.evaluate(() => document.body.innerText.slice(0, 400));
   await page.click('.lang-buttons button[title="English"]');
-  await page.waitForTimeout(250);
+  await page.waitForFunction(
+    () => document.documentElement.lang === "en" && document.body.innerText.includes("Who we are"),
+    null,
+    { timeout: 10000 },
+  ).catch(() => {});
   const en = await page.evaluate(() => ({
     lang: document.documentElement.lang,
     pressed: document.querySelector('.lang-buttons button[title="English"]')?.getAttribute("aria-pressed"),
@@ -657,6 +681,7 @@ async function checkAppNav(browser) {
     }
   });
   const page = await context.newPage();
+  await signInDemo(page);
   const failures = [];
   const appRoutes = FIXTURES.routes.filter((r) => r.group === "app");
   for (const route of appRoutes) {
@@ -685,6 +710,7 @@ async function checkAppNav(browser) {
     }
   });
   const mpage = await mobile.newPage();
+  await signInDemo(mpage);
   await goto(mpage, "/app/dashboard");
   const mobileInfo = await mpage.evaluate(() => {
     const nav = document.querySelector(".offcut-app-links");
@@ -880,6 +906,7 @@ async function checkConstraints(browser) {
     }
   });
   const page = await context.newPage();
+  await signInDemo(page);
   const snapshot = async (path) => {
     await goto(page, path);
     return page.evaluate(() => ({
@@ -901,21 +928,78 @@ async function checkConstraints(browser) {
     addFinding({ severity: "medium", category: "vincoli prodotto", route: "/signup", message: "Registrazione espone scelta di ruolo buyer/seller.", evidence: `radio=${signup.radios}`, dedupeKey: "signup-role-choice" });
   }
 
-  const listing = await snapshot("/app/listings/new");
-  const listingOk = listing.checkboxes >= 3 && listing.multipleFile >= 1 && /Condizioni del prodotto/.test(listing.text) && /Foto del prodotto/.test(listing.text);
-  addCheck("Condizioni multi-select + upload foto", listingOk ? "PASS" : "FAIL", `checkbox=${listing.checkboxes}, file multipli=${listing.multipleFile}, testi chiave=${/Condizioni del prodotto/.test(listing.text)}/${/Foto del prodotto/.test(listing.text)}`);
+  // Seller wizard: conditions are on step 2, the uploader is on step 5.
+  await goto(page, "/app/listings/new");
+  await page.locator('[role="group"][aria-label*="Categoria"] button').first().click();
+  await clickContinue(page);
+  const listingInfo = await page.evaluate(() => ({
+    text: document.body.innerText,
+    conditionButtons: document.querySelectorAll('[role="group"][aria-label*="Condizion"] button[aria-pressed]').length,
+  }));
+  await page.fill("#listing-title", "Ritagli cartone per QA");
+  await page.fill("#listing-description", "Descrizione materiale per verifica del flusso.");
+  await page.locator('[role="group"][aria-label*="Condizion"] button').first().click();
+  await clickContinue(page);
+  await page.fill("#listing-quantity", "1000");
+  await page.fill("#listing-min-order", "100");
+  await page.fill("#listing-price", "0.5");
+  await clickContinue(page);
+  await page.locator('input[aria-label*="Componente"], input[aria-label*="Component"]').first().fill("OCC");
+  await page.fill("#listing-packaging", "Balle");
+  await clickContinue(page);
+  const listingPhotos = await page.evaluate(() => ({
+    text: document.body.innerText,
+    fileInputs: document.querySelectorAll('input[type="file"]').length,
+    multipleFile: document.querySelectorAll('input[type="file"][multiple]').length,
+  }));
+  const listingConditions = /Condizioni/.test(listingInfo.text);
+  const listingPhotoLabel = /Foto|photo/i.test(listingPhotos.text);
+  const listingOk = listingInfo.conditionButtons >= 3 && listingPhotos.multipleFile >= 1 && listingConditions && listingPhotoLabel;
+  addCheck(
+    "Condizioni multi-select + upload foto",
+    listingOk ? "PASS" : "FAIL",
+    `condizioni=${listingInfo.conditionButtons}, file multipli=${listingPhotos.multipleFile}, testi chiave=${listingConditions}/${listingPhotoLabel}`,
+  );
   if (!listingOk) {
-    addFinding({ severity: "medium", category: "vincoli prodotto", route: "/app/listings/new", message: "Mancano condizioni multi-select o upload foto venditore.", evidence: `checkbox=${listing.checkboxes}, file=${listing.fileInputs}, multiple=${listing.multipleFile}`, dedupeKey: "listing-constraints" });
+    addFinding({ severity: "medium", category: "vincoli prodotto", route: "/app/listings/new", message: "Mancano condizioni multi-select o upload foto venditore.", evidence: JSON.stringify({ ...listingInfo, ...listingPhotos }), dedupeKey: "listing-constraints" });
   }
 
-  const request = await snapshot("/app/requests/new");
-  const requestOk = request.weekly && request.dates >= 1 && request.checkboxes >= 2 && /Data di consegna richiesta/.test(request.text);
-  addCheck("Ricorrenza settimanale + data consegna", requestOk ? "PASS" : "FAIL", `weekly=${request.weekly}, date=${request.dates}, checkbox=${request.checkboxes}`);
+  // Buyer wizard: weekly frequency is on step 2, conditions on step 3, delivery date on step 4.
+  await goto(page, "/app/requests/new");
+  await page.locator('[role="group"][aria-label*="Categoria"] button').first().click();
+  await page.fill("#request-title", "Richiesta cartone QA");
+  await page.fill("#request-description", "Richiesta materiale per verifica del flusso.");
+  await clickContinue(page);
+  const requestStep1 = await page.evaluate(() => ({
+    text: document.body.innerText,
+    weekly: [...document.querySelectorAll("option")].some((o) => /settimanal|weekly/i.test(o.textContent || "")),
+    selects: [...document.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0).map((s) => Math.round(s.getBoundingClientRect().left)),
+  }));
+  await page.fill("#request-quantity", "1000");
+  await page.fill("#request-budget", "1000");
+  await clickContinue(page);
+  const composition = page.locator('input[aria-label*="Componente"], input[aria-label*="Component"]').first();
+  await composition.fill("OCC");
+  await composition.press("Enter");
+  const requestStep2 = await page.evaluate(() => ({
+    conditionButtons: document.querySelectorAll('[role="group"][aria-label*="Condizion"] button[aria-pressed]').length,
+  }));
+  await page.locator('[role="group"][aria-label*="Condizion"] button').first().click();
+  await clickContinue(page);
+  const requestStep3 = await page.evaluate(() => ({
+    text: document.body.innerText,
+    dates: document.querySelectorAll('input[type="date"]').length,
+    selects: [...document.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0).map((s) => Math.round(s.getBoundingClientRect().left)),
+  }));
+  const requestDateLabel = /Data di consegna richiesta/.test(requestStep3.text);
+  const requestOk = requestStep1.weekly && requestStep3.dates >= 1 && requestStep2.conditionButtons >= 3 && requestDateLabel;
+  addCheck("Ricorrenza settimanale + data consegna", requestOk ? "PASS" : "FAIL", `weekly=${requestStep1.weekly}, date=${requestStep3.dates}, condizioni=${requestStep2.conditionButtons}, etichetta=${requestDateLabel}`);
   if (!requestOk) {
-    addFinding({ severity: "medium", category: "vincoli prodotto", route: "/app/requests/new", message: "Mancano ricorrenza settimanale, data consegna o condizioni multi-select.", evidence: JSON.stringify(request), dedupeKey: "request-constraints" });
+    addFinding({ severity: "medium", category: "vincoli prodotto", route: "/app/requests/new", message: "Mancano ricorrenza settimanale, data consegna o condizioni multi-select.", evidence: JSON.stringify({ ...requestStep1, ...requestStep2, ...requestStep3 }), dedupeKey: "request-constraints" });
   }
-  const spread = request.selects.length > 1 ? Math.max(...request.selects) - Math.min(...request.selects) : 0;
-  addCheck("Select allineate", spread <= 48 ? "PASS" : "INFO", `left selettori=${request.selects.join(",")}, spread=${spread}px`);
+  const requestSelects = [...requestStep1.selects, ...requestStep3.selects];
+  const spread = requestSelects.length > 1 ? Math.max(...requestSelects) - Math.min(...requestSelects) : 0;
+  addCheck("Select allineate", spread <= 48 ? "PASS" : "INFO", `left selettori=${requestSelects.join(",")}, spread=${spread}px`);
 
   const detail = await snapshot("/app/marketplace/lst_occ");
   const detailOk = /Data di consegna desiderata/.test(detail.text) && /Trasporto/.test(detail.text);
