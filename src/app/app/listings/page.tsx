@@ -10,6 +10,7 @@ import {
   MoreHorizontal,
   Package,
   Pause,
+  Pencil,
   Play,
   Plus,
   Sparkles,
@@ -69,6 +70,7 @@ const COPY = {
       `${count} ${count === 1 ? "persona interessata" : "persone interessate"}`,
     actions: "Azioni annuncio",
     details: "Vedi dettagli",
+    edit: "Modifica materiali",
     duplicate: "Duplica come bozza",
     hide: "Nascondi annuncio",
     show: "Mostra di nuovo",
@@ -90,6 +92,7 @@ const COPY = {
     toastDuplicated: "Bozza pronta",
     duplicateDescription: "Controlla i dati nel form prima di pubblicare la copia.",
     toastDuplicateFailed: "Impossibile preparare la bozza. Riprova.",
+    toastEditFailed: "Impossibile preparare la modifica. Riprova.",
   },
   en: {
     eyebrow: "Your materials for sale",
@@ -118,6 +121,7 @@ const COPY = {
       `${count} ${count === 1 ? "interested company" : "interested companies"}`,
     actions: "Listing actions",
     details: "View details",
+    edit: "Edit materials",
     duplicate: "Duplicate as draft",
     hide: "Hide listing",
     show: "Show again",
@@ -138,6 +142,7 @@ const COPY = {
     toastDuplicated: "Draft ready",
     duplicateDescription: "Review the details in the form before publishing the copy.",
     toastDuplicateFailed: "Could not prepare the draft. Please try again.",
+    toastEditFailed: "Could not prepare the edit. Please try again.",
   },
 } as const;
 
@@ -175,9 +180,9 @@ export default function ListingsPage() {
     toast.success(status === "active" ? s.toastShown : s.toastHidden);
   }
 
-  function duplicateListing(listing: MaterialListing) {
-    const draft = {
-      title: `${listing.title} (${lang === "it" ? "copia" : "copy"})`,
+  function buildListingDraft(listing: MaterialListing, editingId?: string) {
+    return {
+      title: editingId ? listing.title : `${listing.title} (${lang === "it" ? "copia" : "copy"})`,
       category: listing.category,
       description: listing.description,
       conditionFlags: listing.conditionFlags ?? [listing.condition],
@@ -191,7 +196,25 @@ export default function ListingsPage() {
       packaging: listing.packaging,
       handling: listing.handling,
       photos: listing.photos ?? [],
+      editingId,
     };
+  }
+
+  function openDraft(draft: ReturnType<typeof buildListingDraft>, error: string) {
+    try {
+      window.localStorage.setItem(LISTING_DRAFT_KEY, JSON.stringify(draft));
+      router.push("/app/listings/new");
+    } catch {
+      toast.error(error);
+    }
+  }
+
+  function editListing(listing: MaterialListing) {
+    openDraft(buildListingDraft(listing, listing.id), s.toastEditFailed);
+  }
+
+  function duplicateListing(listing: MaterialListing) {
+    const draft = buildListingDraft(listing);
     try {
       window.localStorage.setItem(LISTING_DRAFT_KEY, JSON.stringify(draft));
       toast.success(s.toastDuplicated, { description: s.duplicateDescription });
@@ -354,6 +377,9 @@ export default function ListingsPage() {
                             <Link href={`/app/marketplace/${listing.id}`}>
                               <Eye /> {s.details}
                             </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onSelect={() => editListing(listing)}>
+                            <Pencil /> {s.edit}
                           </DropdownMenuItem>
                           <DropdownMenuItem onSelect={() => duplicateListing(listing)}>
                             <Copy /> {s.duplicate}

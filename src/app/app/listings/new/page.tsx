@@ -38,8 +38,10 @@ const COPY = {
     flow: "Flusso fornitore",
     eyebrow: "Ho materiale",
     title: "Pubblica materiale in eccedenza",
+    editTitle: "Modifica annuncio",
     intro:
       "Sei passaggi brevi. Indichi tu il prezzo del materiale al kg: lavorazione, trasporto e IVA sono gestiti da Offcut nel preventivo consegnato.",
+    editIntro: "Aggiorna i dettagli dell'annuncio: le modifiche saranno applicate all'annuncio esistente.",
     requiredNote: "* Campi obbligatori",
     stepCounter: (current: number, total: number) => `Passo ${current} di ${total}`,
     steps: [
@@ -140,20 +142,26 @@ const COPY = {
     saving: "Salvataggio…",
     fixFields: "Controlla i campi evidenziati prima di continuare.",
     createFailed: "Impossibile creare l'annuncio. Riprova.",
+    updateFailed: "Impossibile aggiornare l'annuncio. Riprova.",
     noOrg: "Seleziona prima un'organizzazione attiva.",
     published: "Annuncio pubblicato",
     publishedDesc: (count: number) =>
       `${count} ${count === 1 ? "azienda interessata" : "aziende interessate"} a questo materiale. Puoi contattarle subito.`,
     draftSaved: "Bozza salvata",
     draftSavedDesc: "Puoi pubblicarla da I miei annunci.",
+    saveChanges: "Salva modifiche",
+    updated: "Annuncio aggiornato",
+    updatedDesc: "Le modifiche sono state salvate e gli abbinamenti sono stati aggiornati.",
   },
   en: {
     back: "My listings",
     flow: "Supplier flow",
     eyebrow: "I have material",
     title: "List surplus material",
+    editTitle: "Edit listing",
     intro:
       "Six short steps. You set the material price per kg: Offcut adds processing, transport and VAT in the delivered quote.",
+    editIntro: "Update the listing details: changes will be applied to the existing listing.",
     requiredNote: "* Required fields",
     stepCounter: (current: number, total: number) => `Step ${current} of ${total}`,
     steps: [
@@ -255,12 +263,16 @@ const COPY = {
     saving: "Saving…",
     fixFields: "Check the highlighted fields before continuing.",
     createFailed: "Could not create the listing. Please try again.",
+    updateFailed: "Could not update the listing. Please try again.",
     noOrg: "Select an active organisation first.",
     published: "Listing published",
     publishedDesc: (count: number) =>
       `${count} ${count === 1 ? "interested company" : "interested companies"} for this material. You can contact them now.`,
     draftSaved: "Draft saved",
     draftSavedDesc: "You can publish it from My listings.",
+    saveChanges: "Save changes",
+    updated: "Listing updated",
+    updatedDesc: "Your changes were saved and matches were refreshed.",
   },
 } as const;
 
@@ -279,6 +291,7 @@ type ListingForm = {
   packaging: string;
   handling: string[];
   photos: string[];
+  editingId?: string;
 };
 
 type Errors = Partial<Record<keyof ListingForm | "form", string>>;
@@ -293,6 +306,7 @@ export default function NewListingPage() {
   const locations = useOrgLocations();
   const primary = usePrimaryLocation();
   const createListing = useAppStore((state) => state.createListing);
+  const updateListing = useAppStore((state) => state.updateListing);
 
   const initial = useMemo<ListingForm>(
     () => ({
@@ -322,6 +336,7 @@ export default function NewListingPage() {
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const editingId = form.editingId ?? null;
 
   useEffect(() => {
     if (locations.length === 0) return;
@@ -433,7 +448,7 @@ export default function NewListingPage() {
     setSaving(true);
     setFormError(null);
     try {
-      const id = createListing({
+      const payload = {
         title: form.title.trim(),
         description: form.description.trim(),
         category: categoryValue,
@@ -453,17 +468,33 @@ export default function NewListingPage() {
         packaging: form.packaging.trim(),
         minOrderKg: Number(form.minOrderKg),
         locationId: form.locationId,
-        status,
-      });
-      const matchCount = useAppStore.getState().matches.filter((match) => match.listingId === id).length;
-      toast.success(status === "active" ? s.published : s.draftSaved, {
-        description: status === "active" ? s.publishedDesc(matchCount) : s.draftSavedDesc,
-      });
+      };
+      if (editingId) {
+        updateListing(editingId, payload);
+      }
+      const listingId = editingId ?? createListing({ ...payload, status });
+      const matchCount = useAppStore.getState().matches.filter((match) => match.listingId === listingId).length;
+      toast.success(
+        editingId ? s.updated : status === "active" ? s.published : s.draftSaved,
+        {
+          description: editingId
+            ? s.updatedDesc
+            : status === "active"
+              ? s.publishedDesc(matchCount)
+              : s.draftSavedDesc,
+        },
+      );
       clear();
-      router.push(status === "active" ? `/app/matches?listing=${id}` : "/app/listings");
+      router.push(
+        editingId
+          ? "/app/listings"
+          : status === "active"
+            ? `/app/matches?listing=${listingId}`
+            : "/app/listings",
+      );
     } catch (err) {
       const noOrg = err instanceof Error && /organization/i.test(err.message);
-      setFormError(noOrg ? s.noOrg : s.createFailed);
+      setFormError(noOrg ? s.noOrg : editingId ? s.updateFailed : s.createFailed);
       setSaving(false);
     }
   }
@@ -515,8 +546,12 @@ export default function NewListingPage() {
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0">
           <p className="eyebrow">{s.eyebrow}</p>
-          <h1 className="mt-2 text-balance text-[32px] leading-[1.08] sm:text-[38px]">{s.title}</h1>
-          <p className="mt-2 max-w-[620px] text-[12.5px] leading-relaxed text-muted">{s.intro}</p>
+          <h1 className="mt-2 text-balance text-[32px] leading-[1.08] sm:text-[38px]">
+            {editingId ? s.editTitle : s.title}
+          </h1>
+          <p className="mt-2 max-w-[620px] text-[12.5px] leading-relaxed text-muted">
+            {editingId ? s.editIntro : s.intro}
+          </p>
           <p className="mt-1 text-[11.5px] text-muted">{s.requiredNote}</p>
         </div>
         <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
@@ -531,7 +566,7 @@ export default function NewListingPage() {
         ariaLabel={s.title}
       />
 
-      <DraftStatus savedAt={savedAt} restored={restored} onReset={reset} />
+      <DraftStatus savedAt={savedAt} restored={restored} onReset={reset} editing={Boolean(editingId)} />
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_310px]">
         <div className="min-w-0 rounded-2xl border border-line bg-white p-5 sm:p-7">
@@ -1010,12 +1045,14 @@ export default function NewListingPage() {
             <div className="flex flex-wrap items-center gap-2">
               {step === s.steps.length - 1 ? (
                 <>
-                  <Button variant="outline" onClick={() => publish("draft")} disabled={saving}>
-                    {s.saveDraft}
-                  </Button>
+                  {editingId ? null : (
+                    <Button variant="outline" onClick={() => publish("draft")} disabled={saving}>
+                      {s.saveDraft}
+                    </Button>
+                  )}
                   <Button onClick={() => publish("active")} disabled={saving}>
                     {saving ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
-                    {saving ? s.saving : s.publish}
+                    {saving ? s.saving : editingId ? s.saveChanges : s.publish}
                   </Button>
                 </>
               ) : (
